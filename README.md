@@ -1,2 +1,3 @@
-# ahmed-math-dictionary-web
-Ahmed's picture math dictionary - iPhone web app (Prmary 2, Term 1)
+# قاموس أحمد – نسخة iPhone
+
+افتح الرابط من **Safari** على الآيفون، ثم اضغط زر المشاركة ⬆️ واختر **إضافة إلى الشاشة الرئيسية (Add to Home Screen)**.

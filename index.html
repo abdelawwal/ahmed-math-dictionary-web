@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قاموس أحمد المصوّر للرياضيات</title>
+<meta name="claude:search" content="An illustrated Arabic–English picture dictionary for the Egyptian Primary 2 Mathematics book, Term 1. One part explains every chapter topic with drawings, and the other lists every English word from the book with its Arabic meaning, a picture and a pronunciation button. Children can search, filter by chapter or theme, and hide the Arabic to test themselves, like flash cards.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="قاموس أحمد">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#2BB3DC">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cheerful, clear, made for a 7-year-old and the parent beside him.
+   IDEA: a school picture dictionary with coloured chapter tabs, like the book's own side tabs.
+   PICTURE: every word is a flash card with its own drawing: clocks, rulers, cups, blocks, sums.
+   COLOUR and TYPE: the book's sky blue, sunshine yellow, coral accent; Baloo 2 + Baloo Bhaijaan 2.
+   LAYOUT: modest title, then the working dictionary at once: controls, then card grids. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d2230);--ink:light-dark(#17303f,#eaf6fc);--soft:light-dark(#5c7482,#a9c4d3);--sky:#2bb3dc;--sun:#ffd23f;--coral:#ff5a3c;--card:light-dark(#ffffff,#123044);--line:light-dark(#d7ecf5,#21465d);--tint:light-dark(#eaf8fd,#163a50);--pic:light-dark(#f6fcff,#0f2a3b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Baloo Bhaijaan 2","Baloo 2",system-ui,sans-serif;overflow-x:clip}
+.en{font-family:"Baloo 2","Baloo Bhaijaan 2",system-ui,sans-serif;direction:ltr;unicode-bidi:isolate}
+h1,h2,h3{line-height:1.1;margin:0;text-wrap:balance}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--sky);color:#fff;padding:clamp(22px,4vw,44px) max(5vw,16px) 0;position:relative;overflow:hidden}
+.top h1{font-size:clamp(30px,6vw,50px);font-weight:800}
+.top h1 .en{display:block;font-size:.55em;font-weight:700;color:var(--sun);margin-top:6px}
+.top p{margin:10px 0 0;max-width:62ch;font-size:16px;opacity:.95}
+.strip{display:flex;gap:10px;margin-top:20px;overflow:hidden;padding-bottom:0}
+.strip span{flex:none;background:var(--sun);color:#17303f;border-radius:14px 14px 0 0;padding:6px 14px 4px;font-weight:700;font-size:15px}
+.strip span:nth-child(2n){background:#fff}.strip span:nth-child(3n){background:var(--coral);color:#fff}
+</style>
+<header class="top">
+  <h1>قاموس أحمد المصوّر للرياضيات <span class="en">Ahmed's Picture Math Dictionary</span></h1>
+  <p>من كتاب <span class="en">Mathematics – Primary 2 – Term 1</span> (وزارة التربية والتعليم 2026/2027). الجزء الأول يشرح موضوعات الكتاب بالصور، والجزء الثاني يجمع كل كلمات الكتاب في قاموس واحد. اضغط على زر الصوت لتسمع نطق الكلمة.</p>
+  <div class="strip" aria-hidden="true"><span>Graphs</span><span>Addition</span><span>Subtraction</span><span>Time</span><span>Length</span><span>Numbers</span><span>Capacity</span><span>Mental Math</span></div>
+</header>
+
+<style>
+.bar{position:static;z-index:5;background:var(--bg);border-bottom:2px solid var(--line);padding:12px max(5vw,16px)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tabs button,.chips button,.tog{min-height:44px;border:2px solid var(--line);background:var(--card);border-radius:999px;padding:4px 16px;cursor:pointer;font-weight:700}
+.tabs button[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:#fff}
+.chips{margin-top:8px;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}
+.chips button{flex:none;font-size:15px;min-height:40px;padding:2px 12px}
+.chips button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#17303f}
+.search{flex:1 1 220px;min-height:44px;border:2px solid var(--line);border-radius:999px;padding:6px 18px;font-size:16px;background:var(--card)}
+.tog[aria-pressed=true]{background:var(--coral);border-color:var(--coral);color:#fff}
+.count{color:var(--soft);font-size:14px;margin-top:6px}
+@media(min-width:900px){.bar{position:sticky;top:0}}
+</style>
+<nav class="bar" aria-label="أدوات القاموس">
+  <div class="row">
+    <div class="row tabs" role="group" aria-label="الجزء">
+      <button id="tTopics" aria-pressed="true">١- موضوعات الكتاب</button>
+      <button id="tDict" aria-pressed="false">٢- قاموس أحمد</button>
+    </div>
+    <input id="q" class="search" type="search" placeholder="ابحث بالعربي أو English…" aria-label="بحث">
+    <button id="quiz" class="tog" aria-pressed="false">اختبر نفسك: خبّئ العربي</button>
+  </div>
+  <div id="chips" class="row chips" role="group" aria-label="تصفية"></div>
+  <div id="count" class="count"></div>
+</nav>
+
+<style>
+main{padding:8px max(5vw,16px) 48px;max-width:1240px;margin:0 auto}
+.sec{margin-top:34px;scroll-margin-top:150px}
+.sh{display:flex;gap:14px;align-items:center;flex-wrap:wrap;border-bottom:4px solid var(--c,var(--sky));padding-bottom:10px}
+.num{flex:none;width:52px;height:52px;border-radius:14px;background:var(--c,var(--sky));color:#fff;display:grid;place-items:center;font:800 26px "Baloo 2"}
+.sh h2{font-size:clamp(24px,4vw,34px)}
+.sh h2 .en{display:block;font-size:.62em;color:var(--soft);font-weight:700}
+.intro{margin:12px 0 6px;max-width:70ch;color:var(--soft)}
+.ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px;margin-top:14px}
+.idea{background:var(--tint);border-radius:18px;padding:14px;display:grid;gap:8px;align-content:start}
+.idea svg{width:100%;height:auto;max-height:230px;background:var(--pic);border-radius:12px}
+.idea h3{font-size:19px}.idea h3 .et{display:block;direction:ltr;text-align:left;font:800 19px/1.2 "Baloo 2",system-ui,sans-serif;color:var(--c,var(--sky));margin-bottom:2px}.idea .en{color:var(--soft);font-size:15px;line-height:1.4;display:block}
+.idea p{margin:0;font-size:16px}
+.sub{margin:22px 0 4px;font-size:18px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,168px),1fr));gap:12px;margin-top:10px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px;display:grid;gap:4px;align-content:start;position:relative}
+.card svg.tall{aspect-ratio:120/122}
+.card svg{width:100%;height:auto;aspect-ratio:3/2;background:var(--pic);border-radius:12px}
+.w-en{font:700 19px/1.2 "Baloo 2",system-ui,sans-serif;direction:ltr;text-align:left}
+.w-ar{font-weight:700;font-size:16px;line-height:1.35;transition:filter .2s}
+.tag{font-size:13px;color:var(--soft)}
+.wrow{display:flex;align-items:center;gap:8px;direction:ltr;margin-top:4px}.wrow .w-en{flex:1}
+.say{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:var(--sun);color:#17303f;cursor:pointer;display:grid;place-items:center;padding:0}
+.say svg{width:20px;height:20px;background:none;aspect-ratio:auto}
+body.quiz .w-ar{filter:blur(7px);cursor:pointer}
+body.quiz .card.show .w-ar{filter:none}
+.empty{padding:40px 0;color:var(--soft);text-align:center}
+.nums{width:100%;border-collapse:collapse;margin-top:12px;font-size:16px}
+.nums td,.nums th{border-bottom:1px solid var(--line);padding:8px 10px;text-align:start}
+.nums td:first-child{font:800 18px "Baloo 2";text-align:right;width:4.5em}
+.nums .en{font-weight:700}
+.m{font-family:"Baloo 2",system-ui,sans-serif;font-weight:700}
+svg text{direction:ltr;unicode-bidi:normal}
+.hide{display:none!important}
+footer{padding:26px max(5vw,16px) 40px;color:var(--soft);font-size:14px;border-top:2px solid var(--line)}
+</style>
+<main id="main"></main>
+<footer>الكلمات والموضوعات مأخوذة من كتاب الوزارة <span class="en">Primary 2 Mathematics – Term 1 (2026/2027)</span>، والرسومات والشرح المبسّط من إعداد هذا القاموس. النطق بصوت الموبايل.</footer>
+
+<script>
+{
+const C=['#2bb3dc','#ff8a1f','#e8457a','#7a5cd6','#21a67a','#2f6fe0','#d9a400','#0fa3a3','#ff5a3c'];
+const SVG=(inner,vb='0 0 120 80')=>`<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${inner}</svg>`;
+const ico=s=>SVG(`<g transform="translate(20 0) scale(1.25)">${s}</g>`);
+const T=(x,y,t,fs=18,fill='currentColor',w=700,anc='middle')=>`<text x="${x}" y="${y}" font-size="${fs}" font-weight="${w}" fill="${fill}" text-anchor="${anc}" font-family="Baloo 2,sans-serif" direction="ltr">${t}</text>`;
+const IN='#17303f',BL='#2bb3dc',CO='#ff5a3c',YE='#ffd23f';
+
+/* ---------- drawn icons (64×64) ---------- */
+const person=(sh,hair,dress)=>`<circle cx="32" cy="16" r="9" fill="#f2c9a0"/><path d="M23 13a9 9 0 0 1 18 0c-3-3-15-3-18 0z" fill="${hair}"/>${dress?`<path d="M22 54l6-26h8l6 26z" fill="${sh}"/>`:`<rect x="23" y="27" width="18" height="18" rx="5" fill="${sh}"/><rect x="25" y="44" width="5" height="12" fill="#35506a"/><rect x="34" y="44" width="5" height="12" fill="#35506a"/>`}`;
+const I={
+car:`<rect x="4" y="30" width="56" height="16" rx="6" fill="#e94b3c"/><path d="M14 30l8-11h20l8 11z" fill="#e94b3c"/><path d="M22 29l4-7h12l4 7z" fill="#cdeefb"/><circle cx="17" cy="47" r="6" fill="#333"/><circle cx="47" cy="47" r="6" fill="#333"/>`,
+motorcycle:`<circle cx="14" cy="44" r="9" fill="none" stroke="#333" stroke-width="4"/><circle cx="50" cy="44" r="9" fill="none" stroke="#333" stroke-width="4"/><path d="M14 44l12-14h14l10 14" stroke="#e94b3c" stroke-width="5" fill="none"/><rect x="24" y="24" width="18" height="8" rx="4" fill="#e94b3c"/><path d="M42 24l6-6" stroke="#333" stroke-width="4"/>`,
+train:`<rect x="6" y="16" width="52" height="30" rx="6" fill="#ffb21f"/><rect x="12" y="22" width="12" height="10" fill="#cdeefb"/><rect x="28" y="22" width="12" height="10" fill="#cdeefb"/><rect x="44" y="22" width="9" height="10" fill="#cdeefb"/><circle cx="18" cy="50" r="5" fill="#333"/><circle cx="46" cy="50" r="5" fill="#333"/><rect x="2" y="54" width="60" height="3" fill="#888"/>`,
+airplane:`<path d="M4 34l52-6c5 0 6 6 0 6L4 36z" fill="#9fd8ef"/><path d="M26 31l10-20h6l-4 19zM28 35l8 16h6l-4-16zM8 33l-4-10h5l6 9z" fill="#2bb3dc"/>`,
+boat:`<path d="M6 40h52l-8 12H14z" fill="#2f6fe0"/><path d="M32 8v30" stroke="#6b4a2b" stroke-width="3"/><path d="M34 10l18 26H34z" fill="#fff" stroke="#c9d8e0"/><path d="M30 14L16 36h14z" fill="#ffd23f"/><path d="M2 56q8-4 15 0t15 0 15 0 15 0" stroke="#2bb3dc" stroke-width="3" fill="none"/>`,
+bus:`<rect x="4" y="14" width="56" height="34" rx="7" fill="#ffd23f"/><rect x="9" y="19" width="10" height="11" fill="#cdeefb"/><rect x="22" y="19" width="10" height="11" fill="#cdeefb"/><rect x="35" y="19" width="10" height="11" fill="#cdeefb"/><rect x="48" y="19" width="8" height="20" fill="#cdeefb"/><circle cx="17" cy="50" r="6" fill="#333"/><circle cx="47" cy="50" r="6" fill="#333"/>`,
+banana:`<path d="M10 18c4 26 26 36 46 26-2 6-16 14-30 10S6 34 6 18z" fill="#ffd23f" stroke="#c99a00" stroke-width="2"/><path d="M8 18l-2-6" stroke="#6b4a2b" stroke-width="3"/>`,
+strawberry:`<path d="M32 58C14 46 10 30 16 22c6-6 26-6 32 0 6 8 2 24-16 36z" fill="#e8343a"/><path d="M20 20l6-8 6 6 6-6 6 8z" fill="#2ea44f"/><g fill="#ffe08a"><circle cx="24" cy="30" r="1.5"/><circle cx="34" cy="28" r="1.5"/><circle cx="40" cy="34" r="1.5"/><circle cx="28" cy="40" r="1.5"/><circle cx="36" cy="44" r="1.5"/><circle cx="22" cy="36" r="1.5"/></g>`,
+orange:`<circle cx="32" cy="36" r="22" fill="#ff9a1f"/><path d="M32 14c4-8 12-8 14-6-4 6-10 6-14 6z" fill="#2ea44f"/><circle cx="26" cy="30" r="3" fill="#ffc06a"/>`,
+grape:`<g fill="#7a4fc4"><circle cx="24" cy="22" r="7"/><circle cx="38" cy="22" r="7"/><circle cx="31" cy="33" r="7"/><circle cx="18" cy="33" r="7"/><circle cx="44" cy="33" r="7"/><circle cx="24" cy="44" r="7"/><circle cx="38" cy="44" r="7"/><circle cx="31" cy="55" r="7"/></g><path d="M31 15V6" stroke="#6b4a2b" stroke-width="3"/><path d="M33 9c6-4 12-2 14 1-5 3-10 2-14-1z" fill="#2ea44f"/>`,
+apple:`<path d="M32 20c-10-6-24-2-24 14 0 14 10 24 18 24 3 0 4-2 6-2s3 2 6 2c8 0 18-10 18-24 0-16-14-20-24-14z" fill="#e8343a"/><path d="M32 20c0-6 2-10 5-13" stroke="#6b4a2b" stroke-width="3" fill="none"/><path d="M35 12c6-4 12-2 13 1-5 3-9 2-13-1z" fill="#2ea44f"/>`,
+melon:`<ellipse cx="32" cy="36" rx="26" ry="20" fill="#a7d36b"/><path d="M14 22q6 14 0 28M24 17q6 19 0 38M40 17q-6 19 0 38M50 22q-6 14 0 28" stroke="#5e9b2e" stroke-width="2" fill="none"/>`,
+tomato:`<circle cx="32" cy="38" r="20" fill="#e8343a"/><path d="M32 20l-10-4 6 7-10 2 10 3M32 20l10-4-6 7 10 2-10 3" fill="#2ea44f" stroke="#2ea44f" stroke-width="2"/>`,
+corn:`<ellipse cx="32" cy="30" rx="11" ry="22" fill="#ffd23f"/><g stroke="#e0a800" stroke-width="1.5"><path d="M23 22h18M22 30h20M23 38h18M32 9v42"/></g><path d="M20 34c-4 14 2 24 12 24-6-6-8-14-12-24zM44 34c4 14-2 24-12 24 6-6 8-14 12-24z" fill="#2ea44f"/>`,
+eggplant:`<path d="M24 22c-12 10-16 32 4 34 18 2 22-18 14-30-4-6-12-8-18-4z" fill="#6a3aa8"/><path d="M24 22c2-6 8-8 14-6l2-8 3 2-2 8c3 2 2 6 0 7z" fill="#2ea44f"/>`,
+pepper:`<path d="M20 24c-8 10-6 30 6 32 6 1 6-3 6-3s0 4 6 3c12-2 14-22 6-32-6-4-18-4-24 0z" fill="#3aa64a"/><path d="M32 22V10l6-2" stroke="#2a7a35" stroke-width="4" fill="none"/>`,
+potato:`<ellipse cx="32" cy="36" rx="26" ry="18" fill="#c99862" transform="rotate(-12 32 36)"/><g fill="#9a6c3c"><circle cx="22" cy="34" r="2"/><circle cx="36" cy="28" r="2"/><circle cx="42" cy="40" r="2"/><circle cx="28" cy="44" r="2"/></g>`,
+onion:`<path d="M32 10c4 10 22 16 22 30 0 10-10 18-22 18S10 50 10 40c0-14 18-20 22-30z" fill="#e7c08a"/><path d="M32 12c-6 14-10 24 0 46M32 12c6 14 10 24 0 46" stroke="#c49455" stroke-width="2" fill="none"/>`,
+cat:`<path d="M12 28l2-20 12 12h12l12-12 2 20c0 16-10 26-20 26S12 44 12 28z" fill="#ffc23a"/><path d="M22 12l2 8M42 12l-2 8M14 30h6M44 30h6" stroke="#ff8a1f" stroke-width="3"/><circle cx="25" cy="32" r="3" fill="#333"/><circle cx="39" cy="32" r="3" fill="#333"/><path d="M29 40q3 3 6 0" stroke="#333" stroke-width="2" fill="none"/>`,
+dog:`<ellipse cx="32" cy="34" rx="18" ry="20" fill="#b07a45"/><path d="M14 18c-8 6-6 22 0 24 4-6 4-18 0-24zM50 18c8 6 6 22 0 24-4-6-4-18 0-24z" fill="#6b4a2b"/><path d="M32 22c-4 10-8 16-8 22 0 6 4 8 8 8s8-2 8-8c0-6-4-12-8-22z" fill="#fff"/><circle cx="25" cy="30" r="3" fill="#333"/><circle cx="39" cy="30" r="3" fill="#333"/><ellipse cx="32" cy="42" rx="4" ry="3" fill="#333"/>`,
+lion:`<circle cx="32" cy="32" r="26" fill="#d9822b"/><circle cx="32" cy="34" r="17" fill="#ffc23a"/><circle cx="26" cy="31" r="2.5" fill="#333"/><circle cx="38" cy="31" r="2.5" fill="#333"/><path d="M28 39h8l-4 4z" fill="#6b4a2b"/>`,
+camel:`<path d="M8 40c0-10 6-16 12-16 4-10 10-10 12 0 4-8 10-8 12 0h4l4-12h6l-2 18c0 6-4 10-10 10H14c-4 0-6-2-6 0z" fill="#d9a35f"/><path d="M16 46v12M24 46v12M40 46v12M48 46v12" stroke="#b07a45" stroke-width="4"/>`,
+giraffe:`<path d="M20 58V34c0-6 4-8 10-8h2l6-18h8l2 4-6 2-4 22c0 6-2 10-6 10v12" fill="#ffc23a"/><g fill="#c97a25"><circle cx="26" cy="38" r="3"/><circle cx="34" cy="44" r="3"/><circle cx="26" cy="50" r="2.5"/><circle cx="40" cy="22" r="2.5"/></g><path d="M22 58v-6M34 58v-6" stroke="#c97a25" stroke-width="3"/>`,
+crocodile:`<path d="M4 38c8-10 30-10 44-8l12 2v6l-12 2c-14 4-36 6-44-2z" fill="#3aa64a"/><path d="M48 32l2 2 2-2 2 2 2-2M48 40l2-2 2 2 2-2 2 2" stroke="#fff" stroke-width="1.5" fill="none"/><circle cx="40" cy="30" r="2.5" fill="#333"/><path d="M14 42v8M30 42v8" stroke="#2a7a35" stroke-width="4"/>`,
+goat:`<path d="M20 12c-4-6-10-4-10 0 4 0 6 2 8 6M44 12c4-6 10-4 10 0-4 0-6 2-8 6" stroke="#8a7a66" stroke-width="3" fill="none"/><path d="M18 20h28l-4 26c-2 8-18 8-20 0z" fill="#f4f1ea" stroke="#cfc6b6"/><circle cx="26" cy="30" r="2.5" fill="#333"/><circle cx="38" cy="30" r="2.5" fill="#333"/><path d="M28 50l4 10 4-10" fill="#cfc6b6"/>`,
+chicken:`<ellipse cx="30" cy="40" rx="18" ry="16" fill="#fff" stroke="#d9dde0" stroke-width="2"/><circle cx="40" cy="22" r="10" fill="#fff" stroke="#d9dde0" stroke-width="2"/><path d="M36 12l2-6 3 5 3-5 1 7z" fill="#e8343a"/><path d="M50 22l7 3-7 3z" fill="#ffb21f"/><circle cx="42" cy="20" r="2" fill="#333"/><path d="M26 56v6M34 56v6" stroke="#ffb21f" stroke-width="3"/>`,
+turtle:`<path d="M10 42c0-16 10-26 22-26s22 10 22 26z" fill="#3aa64a"/><path d="M20 30l12-8 12 8-4 12H24zM32 22v-6" stroke="#2a7a35" stroke-width="2" fill="none"/><ellipse cx="58" cy="38" rx="6" ry="5" fill="#8fcf6a"/><path d="M14 42v8h8v-8M40 42v8h8v-8" fill="#8fcf6a"/>`,
+rabbit:`<ellipse cx="24" cy="16" rx="5" ry="14" fill="#fff" stroke="#d9dde0" stroke-width="2"/><ellipse cx="40" cy="16" rx="5" ry="14" fill="#fff" stroke="#d9dde0" stroke-width="2"/><circle cx="32" cy="40" r="17" fill="#fff" stroke="#d9dde0" stroke-width="2"/><circle cx="26" cy="38" r="2.5" fill="#333"/><circle cx="38" cy="38" r="2.5" fill="#333"/><path d="M30 44h4l-2 2z" fill="#e8457a"/>`,
+fish:`<ellipse cx="28" cy="32" rx="20" ry="13" fill="#ff8a1f"/><path d="M46 32l14-12v24z" fill="#ff8a1f"/><circle cx="18" cy="29" r="3" fill="#333"/><path d="M26 22q4 10 0 20" stroke="#fff" stroke-width="2" fill="none"/>`,
+bird:`<ellipse cx="30" cy="36" rx="18" ry="13" fill="#2f6fe0"/><circle cx="44" cy="24" r="9" fill="#2f6fe0"/><path d="M52 24l8 2-8 3z" fill="#ffb21f"/><circle cx="46" cy="22" r="2" fill="#fff"/><path d="M18 34q10-14 20 0z" fill="#9fd8ef"/>`,
+parakeet:`<ellipse cx="30" cy="38" rx="14" ry="16" fill="#5cc35a"/><circle cx="34" cy="20" r="10" fill="#ffd23f"/><path d="M40 22q8 2 4 8z" fill="#ffb21f"/><circle cx="36" cy="18" r="2" fill="#333"/><path d="M24 52l-6 10M30 54l0 10" stroke="#2f6fe0" stroke-width="4"/>`,
+lizard:`<path d="M6 34c10-8 22-6 30-2s16 8 22 2c-4 10-14 12-24 8S14 34 6 34z" fill="#8fcf6a"/><circle cx="12" cy="32" r="2" fill="#333"/><path d="M20 36l-4 8M30 38l4 8M26 32l-4-8M38 34l4-8" stroke="#5e9b2e" stroke-width="3"/>`,
+ruler:`<rect x="2" y="22" width="60" height="20" rx="3" fill="#ffd23f" stroke="#c99a00"/><path d="M8 22v10M14 22v6M20 22v10M26 22v6M32 22v10M38 22v6M44 22v10M50 22v6M56 22v10" stroke="#17303f" stroke-width="1.5"/>`,
+pencil:`<path d="M10 54l4-12 34-34 8 8-34 34z" fill="#ffd23f" stroke="#c99a00"/><path d="M10 54l4-12 8 8z" fill="#f2c9a0"/><path d="M10 54l2-5 3 3z" fill="#333"/><path d="M44 12l8 8 4-4-8-8z" fill="#ff7a9a"/>`,
+book:`<path d="M6 14c10-4 18-2 26 4v38c-8-6-16-8-26-4z" fill="#2bb3dc"/><path d="M58 14c-10-4-18-2-26 4v38c8-6 16-8 26-4z" fill="#ff8a1f"/><path d="M12 22c6-2 10-1 14 2M12 30c6-2 10-1 14 2M38 24c4-3 8-4 14-2M38 32c4-3 8-4 14-2" stroke="#fff" stroke-width="2"/>`,
+notebook:`<rect x="12" y="6" width="40" height="52" rx="4" fill="#7a5cd6"/><rect x="18" y="16" width="28" height="10" rx="2" fill="#fff"/><g fill="#d9dde0"><circle cx="12" cy="16" r="3"/><circle cx="12" cy="28" r="3"/><circle cx="12" cy="40" r="3"/><circle cx="12" cy="52" r="3"/></g>`,
+eraser:`<path d="M8 40l22-22 26 14-22 22z" fill="#ff7a9a"/><path d="M8 40l12 8 14 6-26-14z" fill="#2bb3dc"/>`,
+tape:`<circle cx="26" cy="32" r="18" fill="#ffd23f"/><circle cx="26" cy="32" r="6" fill="#fff"/><path d="M26 50h34v-8H40" fill="#ffd23f" stroke="#c99a00"/><path d="M44 42v8M50 42v4M56 42v8" stroke="#17303f"/>`,
+bottle:`<rect x="26" y="4" width="12" height="8" rx="2" fill="#2f6fe0"/><path d="M26 12h12v6c8 4 10 10 10 16v22c0 3-2 4-4 4H20c-2 0-4-1-4-4V34c0-6 2-12 10-16z" fill="#cdeefb" stroke="#2bb3dc" stroke-width="2"/><path d="M17 34h30v22c0 2-1 3-3 3H20c-2 0-3-1-3-3z" fill="#2bb3dc" opacity=".6"/>`,
+juice:`<path d="M18 14h28l-4 44H22z" fill="#fff" stroke="#c9d8e0" stroke-width="2"/><path d="M19 24h26l-3 33H22z" fill="#ff9a1f"/><path d="M38 14l8-10" stroke="#e8457a" stroke-width="3"/>`,
+cup:`<path d="M14 10h36l-4 46c0 2-2 4-4 4H22c-2 0-4-2-4-4z" fill="#fff" stroke="#2bb3dc" stroke-width="2"/><path d="M16 30h32l-2 26c0 2-2 3-4 3H22c-2 0-4-1-4-3z" fill="#7fd3f5"/><path d="M50 16h6v18h-6" fill="none" stroke="#2bb3dc" stroke-width="3"/>`,
+aquarium:`<rect x="4" y="12" width="56" height="40" rx="4" fill="#cdeefb" stroke="#2bb3dc" stroke-width="3"/><rect x="6" y="22" width="52" height="28" fill="#7fd3f5"/><path d="M18 36l8-5v10zM20 36a6 4 0 1 0 0-.1" fill="#ff8a1f"/><path d="M44 50c0-6 2-10 0-16M50 50c0-4-2-8 0-12" stroke="#2ea44f" stroke-width="3" fill="none"/>`,
+vase:`<path d="M24 26h16c0 6 8 10 8 20s-6 14-16 14-16-4-16-14 8-14 8-20z" fill="#e8457a"/><path d="M28 26c-2-8-8-14-12-16M36 26c2-8 8-14 12-16M32 26V8" stroke="#2ea44f" stroke-width="2.5"/><circle cx="16" cy="10" r="5" fill="#ffd23f"/><circle cx="48" cy="10" r="5" fill="#ff8a1f"/><circle cx="32" cy="7" r="5" fill="#2bb3dc"/>`,
+flower:`<g fill="#ff7a9a"><circle cx="32" cy="14" r="8"/><circle cx="44" cy="24" r="8"/><circle cx="20" cy="24" r="8"/><circle cx="25" cy="36" r="8"/><circle cx="39" cy="36" r="8"/></g><circle cx="32" cy="26" r="7" fill="#ffd23f"/><path d="M32 40v22" stroke="#2ea44f" stroke-width="3"/><path d="M32 52c6-6 12-6 14-4-4 4-10 6-14 4z" fill="#2ea44f"/>`,
+seed:`<path d="M10 58h44" stroke="#9a6c3c" stroke-width="6"/><path d="M32 54V30" stroke="#2ea44f" stroke-width="3"/><path d="M32 36c-10 0-16-6-16-12 8 0 14 4 16 12zM32 32c10 0 16-6 16-12-8 0-14 4-16 12z" fill="#5cc35a"/><ellipse cx="20" cy="50" rx="3" ry="2" fill="#6b4a2b"/><ellipse cx="44" cy="50" rx="3" ry="2" fill="#6b4a2b"/>`,
+shell:`<path d="M32 8L8 46c8 8 40 8 48 0z" fill="#ffc6a8"/><path d="M32 8L18 48M32 8v42M32 8l14 40" stroke="#e8946a" stroke-width="2"/><rect x="26" y="50" width="12" height="6" rx="2" fill="#e8946a"/>`,
+candy:`<path d="M6 22l12 10-12 10zM58 22L46 32l12 10z" fill="#ff7a9a"/><circle cx="32" cy="32" r="15" fill="#e8457a"/><path d="M22 26q10 6 20 0M22 38q10-6 20 0" stroke="#fff" stroke-width="3" fill="none"/>`,
+sticker:`<path d="M32 6l7 16 17 2-13 11 4 17-15-9-15 9 4-17L8 24l17-2z" fill="#ffd23f" stroke="#e0a800" stroke-width="2"/>`,
+bread:`<path d="M8 30c0-12 12-16 24-16s24 4 24 16c0 4-4 4-4 4v18H12V34s-4 0-4-4z" fill="#e0a45a"/><path d="M20 24l6 6M30 22l6 6M40 24l6 6" stroke="#b07a35" stroke-width="2"/>`,
+sheet:`<path d="M14 4h26l12 12v44H14z" fill="#fff" stroke="#c9d8e0" stroke-width="2"/><path d="M40 4v12h12" fill="#eaf8fd" stroke="#c9d8e0" stroke-width="2"/><path d="M20 26h24M20 34h24M20 42h18" stroke="#2bb3dc" stroke-width="2"/>`,
+money:`<rect x="4" y="16" width="56" height="32" rx="4" fill="#5cc35a"/><rect x="8" y="20" width="48" height="24" rx="3" fill="none" stroke="#2a7a35" stroke-width="2"/><circle cx="32" cy="32" r="8" fill="#a7e39b"/>${''}`,
+store:`<rect x="8" y="26" width="48" height="32" fill="#fff" stroke="#c9d8e0" stroke-width="2"/><path d="M4 26l6-14h44l6 14z" fill="#ff5a3c"/><path d="M14 12l-4 14M26 12l-2 14M38 12l2 14M50 12l4 14" stroke="#fff" stroke-width="3"/><rect x="26" y="38" width="12" height="20" fill="#2bb3dc"/><rect x="12" y="34" width="10" height="10" fill="#cdeefb"/><rect x="42" y="34" width="10" height="10" fill="#cdeefb"/>`,
+school:`<path d="M6 26L32 10l26 16z" fill="#ff5a3c"/><rect x="10" y="26" width="44" height="32" fill="#ffd23f"/><rect x="27" y="40" width="10" height="18" fill="#6b4a2b"/><rect x="14" y="32" width="9" height="9" fill="#cdeefb"/><rect x="41" y="32" width="9" height="9" fill="#cdeefb"/><circle cx="32" cy="20" r="4" fill="#fff"/>`,
+house:`<path d="M6 30L32 8l26 22z" fill="#e8457a"/><rect x="12" y="30" width="40" height="28" fill="#fff" stroke="#c9d8e0" stroke-width="2"/><rect x="28" y="40" width="10" height="18" fill="#2bb3dc"/><rect x="16" y="36" width="8" height="8" fill="#ffd23f"/>`,
+park:`<rect x="2" y="50" width="60" height="10" fill="#5cc35a"/><circle cx="20" cy="26" r="16" fill="#2ea44f"/><rect x="17" y="34" width="6" height="18" fill="#6b4a2b"/><circle cx="46" cy="32" r="11" fill="#5cc35a"/><rect x="44" y="38" width="4" height="14" fill="#6b4a2b"/>`,
+zoo:`<rect x="4" y="16" width="56" height="42" fill="none" stroke="#6b4a2b" stroke-width="3"/><path d="M14 16v42M26 16v42M38 16v42M50 16v42" stroke="#6b4a2b" stroke-width="2"/><circle cx="32" cy="38" r="12" fill="#d9822b"/><circle cx="32" cy="39" r="7" fill="#ffc23a"/>`,
+museum:`<path d="M4 22L32 6l28 16z" fill="#c9d8e0"/><rect x="8" y="22" width="48" height="4" fill="#a9b8c0"/><g fill="#e6eef2"><rect x="12" y="28" width="6" height="24"/><rect x="24" y="28" width="6" height="24"/><rect x="36" y="28" width="6" height="24"/><rect x="48" y="28" width="6" height="24"/></g><rect x="6" y="52" width="52" height="6" fill="#a9b8c0"/>`,
+library:`<rect x="6" y="8" width="52" height="50" fill="#b07a45"/><g><rect x="10" y="12" width="6" height="18" fill="#2bb3dc"/><rect x="17" y="14" width="6" height="16" fill="#ff5a3c"/><rect x="24" y="12" width="6" height="18" fill="#ffd23f"/><rect x="34" y="14" width="6" height="16" fill="#5cc35a"/><rect x="41" y="12" width="6" height="18" fill="#7a5cd6"/><rect x="10" y="36" width="6" height="18" fill="#ff8a1f"/><rect x="17" y="38" width="6" height="16" fill="#2f6fe0"/><rect x="30" y="36" width="6" height="18" fill="#e8457a"/><rect x="38" y="38" width="6" height="16" fill="#2ea44f"/></g><path d="M6 32h52" stroke="#6b4a2b" stroke-width="3"/>`,
+pyramid:`<rect x="0" y="54" width="64" height="6" fill="#ffd27a"/><path d="M32 8l26 46H6z" fill="#e0b25a"/><path d="M32 8l26 46H32z" fill="#c99a40"/><circle cx="54" cy="12" r="6" fill="#ffd23f"/>`,
+stairs:`<path d="M4 58h12V46h12V34h12V22h12V10h8v48z" fill="#2bb3dc"/><path d="M4 58h12V46h12V34h12V22h12V10h8" fill="none" stroke="#17303f" stroke-width="2"/>`,
+ribbon:`<path d="M32 30c-10-14-26-12-24-2s16 8 24 2zM32 30c10-14 26-12 24-2s-16 8-24 2z" fill="#e8457a"/><path d="M28 32l-10 26 8-4 6 6zM36 32l10 26-8-4-6 6z" fill="#e8457a"/><circle cx="32" cy="30" r="5" fill="#b8305a"/>`,
+rope:`<path d="M8 50c10-30 38-30 48-6" stroke="#c99862" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M12 42l4 4M20 32l4 4M30 26l2 5M40 26l0 5M48 32l-3 4" stroke="#9a6c3c" stroke-width="2"/>`,
+bed:`<rect x="4" y="34" width="56" height="12" rx="2" fill="#2bb3dc"/><rect x="4" y="22" width="6" height="34" fill="#6b4a2b"/><rect x="54" y="30" width="6" height="26" fill="#6b4a2b"/><rect x="12" y="26" width="14" height="8" rx="4" fill="#fff"/><path d="M48 12h6l-6 7h6M40 6h4l-4 5h4" stroke="#7a5cd6" stroke-width="2" fill="none"/>`,
+sun:`<circle cx="32" cy="32" r="13" fill="#ffd23f"/><g stroke="#ffb21f" stroke-width="4" stroke-linecap="round"><path d="M32 6v8M32 50v8M6 32h8M50 32h8M13 13l6 6M45 45l6 6M13 51l6-6M45 19l6-6"/></g>`,
+sunrise:`<path d="M2 44h60" stroke="#2bb3dc" stroke-width="3"/><path d="M16 44a16 16 0 0 1 32 0z" fill="#ffd23f"/><g stroke="#ffb21f" stroke-width="3" stroke-linecap="round"><path d="M32 16v8M14 26l5 5M50 26l-5 5"/></g><path d="M24 56l8-8 8 8" stroke="#ff8a1f" stroke-width="3" fill="none"/>`,
+sunset:`<rect x="0" y="0" width="64" height="44" fill="#ffb27a" opacity=".5"/><path d="M14 44a18 18 0 0 1 36 0z" fill="#ff8a1f"/><path d="M2 44h60" stroke="#e8457a" stroke-width="3"/><path d="M24 50l8 8 8-8" stroke="#e8457a" stroke-width="3" fill="none"/>`,
+moon:`<path d="M40 8a24 24 0 1 0 16 38A20 20 0 0 1 40 8z" fill="#ffd23f"/><circle cx="14" cy="14" r="2" fill="#ffd23f"/><circle cx="54" cy="12" r="1.5" fill="#ffd23f"/>`,
+lunch:`<ellipse cx="32" cy="40" rx="28" ry="12" fill="#fff" stroke="#c9d8e0" stroke-width="2"/><path d="M14 38c4-8 14-10 18-4 4-6 14-4 18 4z" fill="#e0a45a"/><circle cx="24" cy="38" r="5" fill="#e8343a"/><path d="M36 38q6-6 12 0" fill="#5cc35a"/>`,
+clipboard:`<rect x="12" y="8" width="40" height="52" rx="4" fill="#c99862"/><rect x="16" y="14" width="32" height="42" fill="#fff"/><rect x="24" y="4" width="16" height="8" rx="2" fill="#7a8a96"/><path d="M20 24l3 3 5-6M20 36l3 3 5-6M20 48l3 3 5-6" stroke="#21a67a" stroke-width="2.5" fill="none"/><path d="M32 25h12M32 37h12M32 49h12" stroke="#2bb3dc" stroke-width="2.5"/>`,
+eye:`<path d="M4 32c8-14 20-20 28-20s20 6 28 20c-8 14-20 20-28 20S12 46 4 32z" fill="#fff" stroke="#17303f" stroke-width="3"/><circle cx="32" cy="32" r="11" fill="#2bb3dc"/><circle cx="32" cy="32" r="5" fill="#17303f"/><circle cx="35" cy="29" r="2" fill="#fff"/>`,
+bulb:`<path d="M32 4c-12 0-20 9-20 19 0 8 6 12 8 18v6h24v-6c2-6 8-10 8-18C52 13 44 4 32 4z" fill="#ffd23f"/><rect x="22" y="48" width="20" height="5" rx="2" fill="#a9b8c0"/><rect x="24" y="54" width="16" height="5" rx="2" fill="#7a8a96"/><path d="M26 28l6 6 6-6M32 34v12" stroke="#e0a800" stroke-width="2" fill="none"/>`,
+brush:`<path d="M44 6l14 14-24 24-14-14z" fill="#2bb3dc"/><path d="M20 30l14 14c-4 8-12 14-24 14 2-12 6-20 10-28z" fill="#ff5a3c"/>`,
+magnifier:`<circle cx="26" cy="26" r="17" fill="#cdeefb" stroke="#17303f" stroke-width="5"/><path d="M38 38l18 18" stroke="#17303f" stroke-width="8" stroke-linecap="round"/>`,
+check:`<circle cx="32" cy="32" r="26" fill="#21a67a"/><path d="M18 33l9 9 19-19" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+heart:`<path d="M32 56S6 40 6 22c0-8 6-14 14-14 6 0 10 4 12 8 2-4 6-8 12-8 8 0 14 6 14 14 0 18-26 34-26 34z" fill="#ff5a3c"/>`,
+match:`<circle cx="10" cy="14" r="6" fill="#2bb3dc"/><circle cx="10" cy="50" r="6" fill="#ff8a1f"/><circle cx="54" cy="14" r="6" fill="#ff8a1f"/><circle cx="54" cy="50" r="6" fill="#2bb3dc"/><path d="M14 16l36 32M14 48l36-32" stroke="#17303f" stroke-width="3"/>`,
+qmark:`<circle cx="32" cy="32" r="27" fill="#7a5cd6"/>${T(32,48,'?',44,'#fff',800)}`,
+star:`<path d="M32 4l8 18 20 2-15 13 5 20-18-11-18 11 5-20L4 24l20-2z" fill="#ffd23f" stroke="#e0a800" stroke-width="2"/>`,
+markitem:`<g transform="translate(6 8) scale(.8)"><path d="M32 20c-10-6-24-2-24 14 0 14 10 24 18 24 3 0 4-2 6-2s3 2 6 2c8 0 18-10 18-24 0-16-14-20-24-14z" fill="#e8343a"/></g><path d="M6 56L58 6" stroke="#ff5a3c" stroke-width="5"/>`,
+boy:person('#2bb3dc','#3b2a1a'),girl:person('#e8457a','#6b3a1a',1),
+mother:`<g transform="translate(0 -4) scale(1 1.08)">${person('#7a5cd6','#3b2a1a',1)}</g>`,
+adult:`<g transform="translate(0 -4) scale(1 1.08)">${person('#21a67a','#3b2a1a')}</g>`,
+student:`${person('#2bb3dc','#3b2a1a')}<rect x="38" y="30" width="16" height="20" rx="2" fill="#ffd23f" stroke="#e0a800"/>`,
+group:`<g transform="translate(-14 10) scale(.75)">${person('#2bb3dc','#3b2a1a')}</g><g transform="translate(10 10) scale(.75)">${person('#e8457a','#6b3a1a',1)}</g><g transform="translate(34 10) scale(.75)">${person('#21a67a','#222')}</g>`,
+friend:`<g transform="translate(-10 4) scale(.85)">${person('#2bb3dc','#3b2a1a')}</g><g transform="translate(18 4) scale(.85)">${person('#ff8a1f','#222')}</g><path d="M30 34h6" stroke="#f2c9a0" stroke-width="4"/>`,
+classroom:`<rect x="6" y="6" width="52" height="28" rx="2" fill="#21a67a" stroke="#6b4a2b" stroke-width="3"/>${T(32,26,'2+3',14,'#fff')}<g transform="translate(-6 30) scale(.5)">${person('#2bb3dc','#3b2a1a')}</g><g transform="translate(16 30) scale(.5)">${person('#e8457a','#6b3a1a',1)}</g><g transform="translate(38 30) scale(.5)">${person('#ff8a1f','#222')}</g>`,
+day:`<path d="M32 4a28 28 0 0 1 0 56z" fill="#1d3557"/><path d="M32 4a28 28 0 0 0 0 56z" fill="#9fd8ef"/><circle cx="20" cy="26" r="7" fill="#ffd23f"/><path d="M46 22a8 8 0 1 0 4 14 6 6 0 0 1-4-14z" fill="#ffd23f"/>`,
+excursion:`${I_bus()}`,
+alarm:`<circle cx="32" cy="36" r="22" fill="#fff" stroke="#ff5a3c" stroke-width="5"/><path d="M8 18a10 10 0 0 1 14-10zM56 18a10 10 0 0 0-14-10z" fill="#ff5a3c"/><path d="M32 36V22M32 36l9 6" stroke="#17303f" stroke-width="4" stroke-linecap="round"/><path d="M16 58l4-5M48 58l-4-5" stroke="#ff5a3c" stroke-width="4"/>`,
+calculator:`<rect x="12" y="4" width="40" height="56" rx="6" fill="#35506a"/><rect x="17" y="9" width="30" height="13" rx="2" fill="#a7e39b"/><text x="44" y="20" font-size="11" font-weight="800" text-anchor="end" fill="#17303f" font-family="Baloo 2">57</text><g fill="#fff"><rect x="17" y="27" width="8" height="7" rx="2"/><rect x="28" y="27" width="8" height="7" rx="2"/><rect x="17" y="37" width="8" height="7" rx="2"/><rect x="28" y="37" width="8" height="7" rx="2"/><rect x="17" y="47" width="8" height="7" rx="2"/><rect x="28" y="47" width="8" height="7" rx="2"/></g><rect x="39" y="27" width="8" height="27" rx="2" fill="#ff5a3c"/>`,
+waking:`<rect x="2" y="40" width="44" height="10" rx="2" fill="#2bb3dc"/><rect x="2" y="30" width="5" height="28" fill="#6b4a2b"/><rect x="41" y="38" width="5" height="20" fill="#6b4a2b"/><circle cx="16" cy="30" r="7" fill="#f2c9a0"/><path d="M10 26l-6-8M22 26l6-8" stroke="#f2c9a0" stroke-width="4" stroke-linecap="round"/><circle cx="52" cy="14" r="9" fill="#ffd23f"/><path d="M52 0v3M64 14h-3M43 5l2 2M61 5l-2 2" stroke="#ffb21f" stroke-width="3"/>`,
+dinner:`<ellipse cx="32" cy="44" rx="28" ry="12" fill="#fff" stroke="#c9d8e0" stroke-width="2"/><ellipse cx="32" cy="42" rx="16" ry="6" fill="#e0a45a"/><path d="M50 4a12 12 0 1 0 10 18A10 10 0 0 1 50 4z" fill="#7a5cd6"/>`,
+drop:`<path d="M32 4C22 22 12 32 12 42a20 20 0 0 0 40 0c0-10-10-20-20-38z" fill="#5cc8f0"/><path d="M22 42a10 10 0 0 0 8 10" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+jar:`<rect x="16" y="4" width="32" height="8" rx="2" fill="#ff8a1f"/><path d="M14 14h36v40q0 6-6 6H20q-6 0-6-6z" fill="#eaf8fd" stroke="#2bb3dc" stroke-width="3"/><path d="M16 34h32v20q0 4-4 4H20q-4 0-4-4z" fill="#5cc8f0"/>`,
+jug:`<path d="M14 10h26l4 8v36q0 4-4 4H18q-4 0-4-4z" fill="#eaf8fd" stroke="#2bb3dc" stroke-width="3"/><path d="M44 22h6q6 0 6 8v6q0 8-8 8h-4" fill="none" stroke="#2bb3dc" stroke-width="3"/><path d="M16 30h26v24q0 2-2 2H18q-2 0-2-2z" fill="#5cc8f0"/><path d="M14 10L4 4" stroke="#2bb3dc" stroke-width="3"/>`,
+puzzle:`<path d="M8 20h14a6 6 0 1 1 12 0h14v14a6 6 0 1 0 0 12v14H34a6 6 0 1 0-12 0H8V46a6 6 0 1 1 0-12z" fill="#21a67a"/>`,
+smile:`<circle cx="32" cy="32" r="27" fill="#ffd23f"/><circle cx="23" cy="26" r="4" fill="#17303f"/><circle cx="41" cy="26" r="4" fill="#17303f"/><path d="M18 38q14 14 28 0" stroke="#17303f" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+think:`<path d="M12 60V44c-6-4-8-10-8-16C4 14 14 6 26 6s20 8 20 18l6 10-6 2v8c0 4-4 6-8 6h-6v10z" fill="#f2c9a0"/><circle cx="52" cy="8" r="7" fill="#fff" stroke="#2bb3dc" stroke-width="2"/><circle cx="46" cy="18" r="3" fill="#fff" stroke="#2bb3dc" stroke-width="2"/><text x="52" y="12" font-size="10" font-weight="800" text-anchor="middle" fill="#ff5a3c" font-family="Baloo 2">?</text>`,
+headplus:`<path d="M12 60V44c-6-4-8-10-8-16C4 14 14 6 26 6s20 8 20 18l6 10-6 2v8c0 4-4 6-8 6h-6v10z" fill="#2bb3dc"/><circle cx="25" cy="26" r="12" fill="#fff"/><path d="M25 18v16M17 26h16" stroke="#ff5a3c" stroke-width="5" stroke-linecap="round"/>`,
+steps:`<g font-family="Baloo 2" font-weight="800" font-size="13" fill="#fff" text-anchor="middle"><circle cx="12" cy="12" r="9" fill="#2bb3dc"/><text x="12" y="17">1</text><circle cx="12" cy="32" r="9" fill="#ffd23f"/><text x="12" y="37" fill="#17303f">2</text><circle cx="12" cy="52" r="9" fill="#ff5a3c"/><text x="12" y="57">3</text></g><path d="M26 12h32M26 32h32M26 52h32" stroke="#17303f" stroke-width="4" stroke-linecap="round"/>`,
+route:`<path d="M8 56q20 0 16-18t24-20" fill="none" stroke="#2bb3dc" stroke-width="4" stroke-dasharray="6 5"/><circle cx="8" cy="56" r="6" fill="#21a67a"/><path d="M50 4v24" stroke="#17303f" stroke-width="3"/><path d="M50 4h12l-4 5 4 5H50z" fill="#ff5a3c"/>`,
+target:`<circle cx="30" cy="34" r="26" fill="#ff5a3c"/><circle cx="30" cy="34" r="18" fill="#fff"/><circle cx="30" cy="34" r="10" fill="#ff5a3c"/><path d="M30 34L58 6" stroke="#17303f" stroke-width="4"/><path d="M52 4l8 0 0 8" fill="none" stroke="#17303f" stroke-width="4"/>`,
+flame:`<path d="M32 4c4 14 20 20 20 36a20 20 0 0 1-40 0c0-8 4-14 8-18 0 8 4 12 8 12-4-10 0-22 4-30z" fill="#ff8a1f"/><path d="M32 30c2 8 10 10 10 18a10 10 0 0 1-20 0c0-6 6-10 10-18z" fill="#ffd23f"/>`,
+thumbs:`<path d="M20 28h-12v30h12zM22 30l10-22c6 0 8 4 7 10l-2 8h16c4 0 6 4 5 7l-5 20c-1 3-3 5-6 5H22z" fill="#21a67a"/>`,
+tag:`<path d="M30 4h26v26L28 58 2 32z" fill="#ffd23f" stroke="#c99a00" stroke-width="2"/><circle cx="46" cy="14" r="4" fill="#fff" stroke="#c99a00"/><text x="28" y="38" font-size="13" font-weight="800" text-anchor="middle" fill="#17303f" font-family="Baloo 2" transform="rotate(-45 28 34)">EGP</text>`,
+bag:`<path d="M10 20h44l-4 38H14z" fill="#ff5a3c"/><path d="M22 26V16a10 10 0 0 1 20 0v10" fill="none" stroke="#17303f" stroke-width="4"/>`,
+coins:`<rect x="2" y="14" width="40" height="24" rx="3" fill="#5cc35a"/><circle cx="22" cy="26" r="7" fill="#a7e39b"/><g fill="#ffd23f" stroke="#c99a00" stroke-width="2"><ellipse cx="46" cy="54" rx="14" ry="5"/><ellipse cx="46" cy="48" rx="14" ry="5"/><ellipse cx="46" cy="42" rx="14" ry="5"/></g>`,
+chips:`<path d="M14 6h36l-4 6 4 6-4 34 4 6H14l4-6-4-34 4-6z" fill="#ff8a1f"/><circle cx="32" cy="32" r="10" fill="#ffd23f"/><path d="M14 6h36M14 58h36" stroke="#c96a00" stroke-width="3"/>`,
+basket:`<circle cx="22" cy="24" r="10" fill="#e8343a"/><circle cx="40" cy="22" r="10" fill="#ff9a1f"/><path d="M28 14c6-14 20-10 24-4-8 2-16 6-24 4z" fill="#ffd23f"/><path d="M4 30h56l-6 28H10z" fill="#c99862"/><path d="M14 30l4 28M26 30v28M38 30v28M50 30l-4 28" stroke="#9a6c3c" stroke-width="2"/>`,
+veg:`<path d="M10 58L34 20c6-4 12 2 8 8z" fill="#ff8a1f"/><path d="M38 20l6-14M40 22l14-8M36 18l-2-14" stroke="#2ea44f" stroke-width="4" stroke-linecap="round"/><circle cx="46" cy="46" r="13" fill="#e8343a"/><path d="M46 33l-5 4h10z" fill="#2ea44f"/>`,
+paw:`<g fill="#b07a45"><ellipse cx="32" cy="42" rx="15" ry="13"/><circle cx="14" cy="26" r="6"/><circle cx="25" cy="14" r="6"/><circle cx="39" cy="14" r="6"/><circle cx="50" cy="26" r="6"/></g>`,
+pethouse:`<path d="M6 30L32 8l26 22z" fill="#ff5a3c"/><rect x="12" y="30" width="40" height="28" fill="#ffd23f"/><path d="M24 58V44a8 8 0 0 1 16 0v14z" fill="#17303f"/><path d="M48 18q4-8 8 0q-4 6-8 0z" fill="#e8457a"/>`,
+vehicles:`<g transform="translate(0 4) scale(.55)"><rect x="4" y="14" width="56" height="34" rx="7" fill="#ffd23f"/><rect x="9" y="19" width="12" height="11" fill="#cdeefb"/><rect x="25" y="19" width="12" height="11" fill="#cdeefb"/><rect x="41" y="19" width="12" height="11" fill="#cdeefb"/><circle cx="17" cy="50" r="6" fill="#333"/><circle cx="47" cy="50" r="6" fill="#333"/></g><g transform="translate(26 28) scale(.6)"><rect x="4" y="30" width="56" height="16" rx="6" fill="#e94b3c"/><path d="M14 30l8-11h20l8 11z" fill="#e94b3c"/><circle cx="17" cy="47" r="6" fill="#333"/><circle cx="47" cy="47" r="6" fill="#333"/></g>`,
+page:`<path d="M4 10c10-4 18-2 28 2v46c-10-4-18-6-28-2z" fill="#fff" stroke="#2bb3dc" stroke-width="2"/><path d="M60 10c-10-4-18-2-28 2v46c10-4 18-6 28-2z" fill="#fff" stroke="#2bb3dc" stroke-width="2"/><text x="47" y="50" font-size="13" font-weight="800" text-anchor="middle" fill="#ff5a3c" font-family="Baloo 2">12</text><path d="M38 22h16M38 30h16M10 22h16M10 30h16M10 38h16" stroke="#c9d8e0" stroke-width="2"/>`,
+bubble:`<path d="M8 8h48q4 0 4 4v28q0 4-4 4H26l-12 12v-12H8q-4 0-4-4V12q0-4 4-4z" fill="#2bb3dc"/><text x="32" y="33" font-size="18" font-weight="800" text-anchor="middle" fill="#fff" font-family="Baloo 2">2+3</text>`,
+board:`<rect x="6" y="6" width="52" height="38" rx="3" fill="#fff" stroke="#6b4a2b" stroke-width="3"/><rect x="14" y="26" width="8" height="12" fill="#2bb3dc"/><rect x="28" y="16" width="8" height="22" fill="#ff5a3c"/><rect x="42" y="22" width="8" height="16" fill="#ffd23f"/><path d="M20 44l-8 16M44 44l8 16M32 44v14" stroke="#6b4a2b" stroke-width="3"/>`,
+houseout:`<path d="M2 30L24 10l22 20z" fill="#e8457a"/><rect x="8" y="30" width="32" height="26" fill="#fff" stroke="#c9d8e0" stroke-width="2"/><rect x="20" y="40" width="9" height="16" fill="#2bb3dc"/><path d="M40 46h20" stroke="#ff5a3c" stroke-width="4"/><path d="M54 40l7 6-7 6" fill="none" stroke="#ff5a3c" stroke-width="4"/>`,
+flag:`<path d="M16 4v56" stroke="#17303f" stroke-width="4"/><path d="M18 6h36l-8 10 8 10H18z" fill="#21a67a"/><ellipse cx="16" cy="60" rx="12" ry="3" fill="#c9d8e0"/>`,
+twoboys:`<g transform="translate(-12 0)">${person('#2bb3dc','#3b2a1a')}</g><g transform="translate(20 14) scale(.8)">${person('#21a67a','#3b2a1a')}</g>`,
+twogirls:`<g transform="translate(-12 0)">${person('#e8457a','#6b3a1a',1)}</g><g transform="translate(20 14) scale(.8)">${person('#ff8a1f','#3b2a1a',1)}</g>`,
+kids:`<g transform="translate(-16 18) scale(.7)">${person('#2bb3dc','#3b2a1a')}</g><g transform="translate(10 18) scale(.7)">${person('#e8457a','#6b3a1a',1)}</g><g transform="translate(36 18) scale(.7)">${person('#ffd23f','#222')}</g>`,
+family:`<g transform="translate(-14 -2) scale(1.05)">${person('#7a5cd6','#3b2a1a',1)}</g><g transform="translate(14 -4) scale(1.08)">${person('#35506a','#222')}</g><g transform="translate(24 24) scale(.6)">${person('#ff8a1f','#3b2a1a')}</g>`,
+thick:`<rect x="10" y="40" width="40" height="8" fill="#2bb3dc"/><rect x="12" y="32" width="40" height="8" fill="#ff8a1f"/><rect x="8" y="24" width="40" height="8" fill="#7a5cd6"/><path d="M58 22v28" stroke="#ff5a3c" stroke-width="3"/><path d="M54 26l4-5 4 5M54 46l4 5 4-5" fill="none" stroke="#ff5a3c" stroke-width="3"/>`,
+box:`<path d="M8 22l24-12 24 12v26L32 60 8 48z" fill="#e0a45a"/><path d="M8 22l24 12 24-12M32 34v26" stroke="#b07a35" stroke-width="2.5" fill="none"/>`,
+writing:`<rect x="4" y="8" width="44" height="52" rx="3" fill="#fff" stroke="#c9d8e0" stroke-width="2"/><text x="10" y="30" font-size="16" font-weight="800" fill="#2bb3dc" font-family="Baloo 2">abc</text><path d="M10 42h28M10 52h20" stroke="#c9d8e0" stroke-width="3"/><path d="M38 54l4-10 18-18 6 6-18 18z" fill="#ffd23f" stroke="#c99a00"/>`,
+drawing:`<path d="M8 50q10-36 22-10t24-20" fill="none" stroke="#ff5a3c" stroke-width="4" stroke-linecap="round"/><path d="M44 60l3-9 14-14 6 6-14 14z" fill="#ffd23f" stroke="#c99a00"/><circle cx="16" cy="18" r="8" fill="none" stroke="#2bb3dc" stroke-width="4"/>`,
+exnote:`<rect x="8" y="6" width="48" height="52" rx="5" fill="#fff" stroke="#2bb3dc" stroke-width="3"/><rect x="8" y="6" width="48" height="16" rx="5" fill="#2bb3dc"/><text x="32" y="19" font-size="12" font-weight="800" text-anchor="middle" fill="#fff" font-family="Baloo 2">Example</text><text x="32" y="46" font-size="16" font-weight="800" text-anchor="middle" fill="#17303f" font-family="Baloo 2">6+3=9</text>`,
+qpaper:`<path d="M12 4h28l12 12v44H12z" fill="#fff" stroke="#c9d8e0" stroke-width="2"/><text x="32" y="44" font-size="30" font-weight="800" text-anchor="middle" fill="#7a5cd6" font-family="Baloo 2">?</text><path d="M18 52h28" stroke="#c9d8e0" stroke-width="3"/>`
+};
+function I_bus(){return `<rect x="4" y="22" width="56" height="26" rx="6" fill="#ffd23f"/><rect x="9" y="27" width="10" height="9" fill="#cdeefb"/><rect x="22" y="27" width="10" height="9" fill="#cdeefb"/><rect x="35" y="27" width="10" height="9" fill="#cdeefb"/><circle cx="17" cy="50" r="5" fill="#333"/><circle cx="47" cy="50" r="5" fill="#333"/><path d="M48 18l6-12 6 12z" fill="#ff5a3c"/>`}
+
+/* ---------- generated pictures (120×80) ---------- */
+const sin=d=>Math.sin(d*Math.PI/180),cos=d=>Math.cos(d*Math.PI/180);
+const badge=(x,y,t,c=CO)=>{const w=Math.max(19,String(t).length*9+8);return `<rect x="${x-w/2}" y="${y-11}" width="${w}" height="21" rx="10.5" fill="${c}"/>`+T(x,y+5,t,15,'#fff',800)};
+function clock(h,m,hl,lab){const cx=lab?32:60,cy=40,r=lab?28:34,ma=m*6,ha=((h%12)+m/60)*30;let s=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff" stroke="${BL}" stroke-width="4"/>`;
+ if(hl==='arc'||hl==='full'){const e=hl==='full'?359.9:ma,lg=e>180?1:0;s+=`<path d="M${cx} ${cy}L${cx} ${cy-r+3}A${r-3} ${r-3} 0 ${lg} 1 ${cx+(r-3)*sin(e)} ${cy-(r-3)*cos(e)}Z" fill="${YE}"/>`}
+ for(let i=0;i<12;i++){const a=i*30;s+=`<line x1="${cx+(r-4)*sin(a)}" y1="${cy-(r-4)*cos(a)}" x2="${cx+(r-(i%3?8:11))*sin(a)}" y2="${cy-(r-(i%3?8:11))*cos(a)}" stroke="${IN}" stroke-width="${i%3?2.5:4}"/>`}
+ s+=`<line x1="${cx}" y1="${cy}" x2="${cx+r*.5*sin(ha)}" y2="${cy-r*.5*cos(ha)}" stroke="${hl==='h'?CO:IN}" stroke-width="${hl==='h'?7:6}" stroke-linecap="round"/>`;
+ s+=`<line x1="${cx}" y1="${cy}" x2="${cx+r*.78*sin(ma)}" y2="${cy-r*.78*cos(ma)}" stroke="${hl==='m'?CO:IN}" stroke-width="${hl==='m'?5:3.5}" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="4" fill="${IN}"/>`;
+ if(lab)s+=T(90,46,lab,lab.length>4?15:19,CO,800);
+ return SVG(s)}
+function ruler(n){let s=`<rect x="4" y="40" width="112" height="28" rx="3" fill="${YE}" stroke="#c99a00" stroke-width="1.5"/>`;
+ const ticks=()=>{let o='';for(let i=0;i<=10;i++){const x=10+i*10;o+=`<line x1="${x}" y1="40" x2="${x}" y2="55" stroke="${IN}" stroke-width="2"/>`+T(x,66,i,9,IN,700);for(let j=1;j<5&&i<10;j++)o+=`<line x1="${x+j*2}" y1="40" x2="${x+j*2}" y2="46" stroke="${IN}" stroke-width="1"/>`}return o};
+ if(n==='mm'){s=`<rect x="4" y="34" width="112" height="34" rx="3" fill="${YE}" stroke="#c99a00" stroke-width="1.5"/>`;for(let i=0;i<=10;i++){const x=10+i*10;s+=`<line x1="${x}" y1="34" x2="${x}" y2="${i%10?(i%5?44:50):58}" stroke="${IN}" stroke-width="${i%10?1.6:3}"/>`}
+  return SVG(s+T(10,78,'0',12,IN)+T(102,78,'1 cm',11,IN)+`<rect x="10" y="20" width="10" height="9" rx="2" fill="${CO}"/>`+T(40,28,'1 mm',16,CO,800))}
+ s+=ticks();
+ if(n==='edge')return SVG(s+`<line x1="4" y1="40" x2="116" y2="40" stroke="${CO}" stroke-width="5"/>`+T(60,28,'edge',18,CO,800));
+ if(n==='align')return SVG(s+`<circle cx="10" cy="24" r="6" fill="${CO}"/><path d="M10 31v7" stroke="${CO}" stroke-width="3"/>`+T(64,30,'start at 0',16,CO,800));
+ if(n==='hold')return SVG(s+`<g fill="#f2c9a0" stroke="#c9946a"><ellipse cx="22" cy="34" rx="12" ry="9"/><ellipse cx="98" cy="34" rx="12" ry="9"/></g><path d="M22 8v14M98 8v14" stroke="${CO}" stroke-width="3"/><path d="M17 18l5 6 5-6M93 18l5 6 5-6" fill="none" stroke="${CO}" stroke-width="3"/>`);
+ if(n==='measure')return SVG(s+`<rect x="10" y="22" width="70" height="10" rx="2" fill="#ffd23f" stroke="#c99a00"/><path d="M80 22l12 5-12 5z" fill="#f2c9a0"/><rect x="4" y="22" width="8" height="10" rx="2" fill="#ff7a9a"/>`+T(106,32,'7',16,CO,800));
+ if(n===0||n===8){const x=n?90:10;return SVG(s+`<line x1="10" y1="26" x2="90" y2="26" stroke="${IN}" stroke-width="3"/><circle cx="${x}" cy="26" r="7" fill="${n?CO:'#21a67a'}"/>`)}
+ s+=`<rect x="10" y="22" width="${n*10}" height="12" rx="3" fill="${BL}"/>`+T(Math.max(24,10+n*5),16,n+' cm',15,CO,800);return SVG(s)}
+function cup(lv,lab){const top=10,bot=74,h=bot-top,y=bot-h*lv;const cx=lab?40:60;let s=`<path d="M${cx-24} ${top}h48l-3 ${h-4}q0 4-4 4H${cx-17}q-4 0-4-4z" fill="#fff" stroke="${BL}" stroke-width="3"/>`;
+ if(lv>0)s+=`<path d="M${cx-23+3*(1-lv)} ${y}h${46-6*(1-lv)}l-2 ${bot-y-4}q0 3-3 3H${cx-17}q-3 0-3-3z" fill="#5cc8f0"/>`;
+ for(let i=1;i<10;i++)s+=`<line x1="${cx+22}" y1="${bot-h*i/10}" x2="${cx+(i%5?16:12)}" y2="${bot-h*i/10}" stroke="${IN}" stroke-width="1.5"/>`;
+ return SVG(s+(lab?T(92,48,lab,lab.length>4?15:22,CO,800):''))}
+function blocks(h,t,o,lab){let s='',x=6;const hs=h>4?12:22,g=h>4?2:3,yy0=h>4?10:16;
+ for(let i=0;i<h;i++){const col=h>4?i%5:i,row=h>4?Math.floor(i/5):0,yy=yy0+row*(hs+3),xx=x+col*(hs+g);s+=`<rect x="${xx}" y="${yy}" width="${hs}" height="${hs}" fill="${BL}" stroke="#1a86a8" stroke-width="1.5"/><path d="M${xx+hs/2} ${yy}v${hs}M${xx} ${yy+hs/2}h${hs}" stroke="#1a86a8" stroke-width="1"/>`}
+ if(h)x+=(h>4?5:h)*(hs+g)+6;
+ for(let i=0;i<t;i++)s+=`<rect x="${x+i*8}" y="16" width="6" height="22" fill="${YE}" stroke="#c99a00" stroke-width="1.5"/>`;if(t)x+=t*8+6;
+ for(let i=0;i<o;i++)s+=`<rect x="${x+(i%2)*8}" y="${32-Math.floor(i/2)*8}" width="6" height="6" fill="${CO}"/>`;
+ const L=lab||[h?(h===10?'1,000':h*100):'',t?t*10:'',o||''].filter(Boolean).join(' + ');
+ return SVG(s+T(60,68,L,16,'currentColor',800))}
+function vert(a,b,op,mk){a=+a;b=+b;const r=op==='+'?a+b:a-b,X=[46,70,94],d=(n,p)=>Math.floor(n/p)%10,top=[];
+ const dig=(n,y,c=IN,fade=-1)=>{const st=String(n);let o='';for(let i=0;i<st.length;i++){const col=3-st.length+i;o+=T(X[col],y,st[i],26,c,800).replace('<text',col===fade?'<text opacity=".3"':'<text')}return o};
+ let fade=-1;
+ if(mk==='c'){if(d(a,1)+d(b,1)>9)top.push([X[1],'1']);if(d(a,10)+d(b,10)+(d(a,1)+d(b,1)>9?1:0)>9)top.push([X[0],'1'])}
+ if(mk==='b'){const fromT=d(a,1)<d(b,1),ci=fromT?1:0;fade=ci;top.push([X[ci],String(d(a,fromT?10:100)-1)]);top.push([X[ci+1],'1'+String(d(a,fromT?1:10))])}
+ let s=top.map(t=>badge(t[0],16,t[1])).join('')+dig(a,52,IN,fade)+T(20,80,op==='+'?'+':'−',26,IN,800)+dig(b,80)+`<line x1="14" y1="88" x2="108" y2="88" stroke="${IN}" stroke-width="3"/>`+dig(r,114,CO);
+ if(mk==='d')s+=`<path d="M${X[1]-15} 40v62" stroke="#21a67a" stroke-width="3" stroke-dasharray="4 3"/><path d="M${X[1]-20} 96l5 7 5-7" fill="none" stroke="#21a67a" stroke-width="3"/>`;
+ return SVG(s,'0 0 120 122').replace('<svg','<svg class="tall"')}
+function hl(tok,i){const nc=tok.join('').length,fs=Math.min(28,106/(.64*nc+.45*(tok.length-1))),cw=fs*.64,gap=fs*.45;const ws=tok.map(t=>t.length*cw);const tot=ws.reduce((a,b)=>a+b,0)+gap*(tok.length-1);let x=60-tot/2,s='';
+ tok.forEach((t,k)=>{const cx=x+ws[k]/2;if(k==i)s+=`<rect x="${x-5}" y="${40-fs*.75}" width="${ws[k]+10}" height="${fs*1.3}" rx="8" fill="${CO}"/>`;s+=T(cx,40+fs*.36,t,fs,k==i?'#fff':'currentColor',800);x+=ws[k]+gap});
+ return SVG(s)}
+function big(t){const fs=Math.min(56,230/Math.max(t.length,2));return SVG(T(60,40+fs*.36,t,fs,'currentColor',800))}
+function tiles(t){const n=t.length,w=Math.min(30,104/n-4);let s='';[...t].forEach((c,k)=>{const x=60-(n*(w+4)-4)/2+k*(w+4);s+=`<rect x="${x}" y="${40-w*.75}" width="${w}" height="${w*1.5}" rx="6" fill="#fff" stroke="${BL}" stroke-width="2.5"/>`+T(x+w/2,40+w*.36,c,w*.95,IN,800)});return SVG(s)}
+function bars(list,hi,row){const n=list.length,w=110/n;let s=`<line x1="5" y1="72" x2="115" y2="72" stroke="${IN}" stroke-width="3"/>`;
+ if(row!==undefined)s+=`<rect x="4" y="${65-row*11-6}" width="112" height="12" rx="6" fill="${YE}"/>`;
+ list.forEach((v,k)=>{for(let j=0;j<v;j++)s+=`<circle cx="${5+w*k+w/2}" cy="${65-j*11}" r="5" fill="${k==hi?CO:BL}"/>`});
+ if(hi===-2)s+=`<path d="M100 40v24" stroke="${CO}" stroke-width="4"/><path d="M94 58l6 8 6-8" fill="none" stroke="${CO}" stroke-width="4"/>`;return SVG(s)}
+function chart(tot){const v=tot?[['Car','8'],['Boat','4'],['Total','12']]:[['Car','8'],['Train','4'],['Boat','4']];let s='';v.forEach((c,k)=>{const f=tot&&k==2;s+=`<rect x="${6+k*36}" y="14" width="36" height="24" fill="${f?CO:YE}" stroke="#c99a00"/><rect x="${6+k*36}" y="38" width="36" height="28" fill="#fff" stroke="#c99a00"/>`+T(24+k*36,31,c[0],11,f?'#fff':IN,800)+T(24+k*36,59,c[1],20,f?CO:IN,800)});return SVG(s)}
+function nline(mode){let s=`<line x1="6" y1="44" x2="114" y2="44" stroke="currentColor" stroke-width="3"/>`;for(let i=0;i<=10;i++){const x=10+i*10;s+=`<line x1="${x}" y1="${i%5?37:31}" x2="${x}" y2="${i%5?51:57}" stroke="${mode==='tick'&&i===3?CO:'currentColor'}" stroke-width="${mode==='tick'&&i===3?5:(i%5?2:3.5)}"/>`}
+ s+=T(10,72,'0',13)+T(60,72,'50',13)+T(110,72,'100',13);
+ if(!mode)s+=`<path d="M80 28l-6-9h12z" fill="${CO}"/>`+T(80,14,'70',15,CO,800);
+ if(mode==='scale')s+=`<rect x="70" y="36" width="10" height="16" fill="${YE}" opacity=".9"/>`+T(75,22,'= 10',15,CO,800);
+ if(mode==='interval')s+=`<path d="M60 26q0-6 6-6h18q6 0 6 6" fill="none" stroke="${CO}" stroke-width="3"/>`+T(75,15,'60 → 90',13,CO,800);
+ return SVG(s)}
+function pv(d,h){const lab=['H','T','O'];let s='';[...String(d)].forEach((c,k)=>{s+=`<rect x="${6+k*37}" y="6" width="34" height="68" rx="7" fill="${k==h?YE:'#fff'}" stroke="${BL}" stroke-width="2.5"/>`+T(23+k*37,24,lab[k],14,IN,800)+T(23+k*37,60,c,30,k==h?CO:IN,800)});return SVG(s)}
+function len(h){if(h===2)return SVG(`<rect x="8" y="10" width="70" height="13" rx="6" fill="${BL}"/><rect x="8" y="33" width="104" height="13" rx="6" fill="${CO}"/><rect x="8" y="56" width="46" height="13" rx="6" fill="${BL}"/>`);
+ return SVG(`<rect x="8" y="18" width="104" height="16" rx="8" fill="${h==0?CO:BL}"/><rect x="8" y="48" width="56" height="16" rx="8" fill="${h==1?CO:BL}"/>`)}
+function sw(c){return SVG(`<circle cx="60" cy="40" r="32" fill="${c}" stroke="#c9d8e0" stroke-width="2"/>`)}
+function tile(w){return SVG(`<rect x="34" y="8" width="52" height="64" rx="12" fill="${BL}"/>`+T(60,54,w[0].toUpperCase(),38,'#fff',800))}
+const appleS=(x,y,r=8,cross)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#e8343a"/><path d="M${x} ${y-r}q2-5 6-6" stroke="#2ea44f" stroke-width="2.5" fill="none"/>${cross?`<path d="M${x-r-2} ${y-r-2}l${2*r+4} ${2*r+4}M${x+r+2} ${y-r-2}l-${2*r+4} ${2*r+4}" stroke="${IN}" stroke-width="3"/>`:''}`;
+function apples(a,b,op){let s='';if(op==='+'){const x0=60-((a+b)*17+17)/2+8;for(let i=0;i<a;i++)s+=appleS(x0+i*17,32,7);s+=T(x0+a*17,39,'+',20,IN,800);for(let i=0;i<b;i++)s+=appleS(x0+17+a*17+i*17,32,7);}
+ else{const x0=60-(a-1)*10;for(let i=0;i<a;i++)s+=appleS(x0+i*20,32,8,i>=a-b);}
+ return SVG(s+T(60,70,op==='+'?`${a} + ${b} = ${a+b}`:`${a} − ${b} = ${a-b}`,18,CO,800))}
+function dots(a,b,mode){let s='';const tot=mode==='+'?a+b:a;for(let i=0;i<tot;i++){const x=12+i*16,isB=mode==='+'?i>=a:i>=a-b;
+ if(mode==='+'&&isB)s+=`<circle cx="${x}" cy="40" r="7" fill="${YE}" stroke="#c99a00" stroke-width="2"/>`;
+ else if(mode!=='+'&&isB)s+=`<circle cx="${x}" cy="40" r="7" fill="none" stroke="${BL}" stroke-width="2" stroke-dasharray="3 2"/><path d="M${x-7} 33l14 14" stroke="${CO}" stroke-width="3"/>`;
+ else s+=`<circle cx="${x}" cy="40" r="7" fill="${BL}"/>`}
+ if(mode==='+')s+=`<path d="M${12+a*16-6} 22q${b*8} -14 ${b*16} 0" fill="none" stroke="${CO}" stroke-width="3"/><path d="M${12+(a+b)*16-14} 17l5 6-7 2" fill="none" stroke="${CO}" stroke-width="3"/>`;
+ if(mode==='r')s+=`<rect x="2" y="28" width="${(a-b)*16+4}" height="24" rx="12" fill="none" stroke="${CO}" stroke-width="3"/>`+T(8+(a-b)*8,72,(a-b)+' left',16,CO,800);
+ return SVG(s)}
+function seg(m){const L=`<line x1="16" y1="40" x2="104" y2="40" stroke="${IN}" stroke-width="4"/>`;
+ if(m==='point')return SVG(`<circle cx="60" cy="40" r="9" fill="${CO}"/>`+T(78,30,'A',20,IN,800));
+ if(m==='line')return SVG(L+`<circle cx="16" cy="40" r="6" fill="${BL}"/><circle cx="104" cy="40" r="6" fill="${BL}"/>`+T(16,66,'A',16)+T(104,66,'B',16));
+ if(m==='straight')return SVG(`<line x1="10" y1="24" x2="90" y2="24" stroke="${IN}" stroke-width="4"/><path d="M10 58q10-14 20 0t20 0 20 0 20 0" fill="none" stroke="${IN}" stroke-width="4"/>`+T(106,31,'✓',22,'#21a67a',800)+T(106,65,'✗',22,CO,800));
+ return SVG(L+`<circle cx="${m==='start'?16:104}" cy="40" r="9" fill="${m==='start'?'#21a67a':CO}"/>`+T(m==='start'?16:104,68,m,14,m==='start'?'#21a67a':CO,800))}
+function tree(n,a,b){return SVG(`<path d="M60 26L32 52M60 26l28 26" stroke="${IN}" stroke-width="3"/><circle cx="60" cy="18" r="14" fill="${BL}"/><circle cx="30" cy="60" r="14" fill="${YE}"/><circle cx="90" cy="60" r="14" fill="${YE}"/>`+T(60,25,n,18,'#fff',800)+T(30,67,a,18,IN,800)+T(90,67,b,18,IN,800))}
+function tenframe(a){let s='';for(let i=0;i<10;i++){const x=12+(i%5)*20,y=i<5?14:40;s+=`<rect x="${x}" y="${y}" width="18" height="24" fill="#fff" stroke="${IN}" stroke-width="2"/><circle cx="${x+9}" cy="${y+12}" r="7" fill="${i<a?BL:CO}"/>`}return SVG(s+T(60,78,`${a} + ${10-a} = 10`,11,CO,800))}
+function swap(){return SVG(`<rect x="12" y="26" width="34" height="34" rx="8" fill="${BL}"/><rect x="74" y="26" width="34" height="34" rx="8" fill="${YE}"/>`+T(29,51,'13',17,'#fff',800)+T(91,51,'18',17,IN,800)+`<path d="M30 20q30-20 60 0" fill="none" stroke="${CO}" stroke-width="3"/><path d="M84 14l6 6-8 3" fill="none" stroke="${CO}" stroke-width="3"/><path d="M90 66q-30 20-60 0" fill="none" stroke="${CO}" stroke-width="3"/><path d="M36 72l-6-6 8-3" fill="none" stroke="${CO}" stroke-width="3"/>`)}
+function cmp(){let s='';for(let i=0;i<5;i++)s+=`<rect x="18" y="${62-i*11}" width="22" height="10" fill="${BL}"/>`;for(let i=0;i<3;i++)s+=`<rect x="80" y="${62-i*11}" width="22" height="10" fill="${YE}" stroke="#c99a00"/>`;return SVG(s+T(60,50,'?',30,CO,800)+T(29,14,'5',14,IN,800)+T(91,36,'3',14,IN,800))}
+function ampm(l){return SVG((l==='AM'?`<circle cx="36" cy="40" r="16" fill="${YE}"/><g stroke="#ffb21f" stroke-width="4" stroke-linecap="round"><path d="M36 12v6M36 62v6M8 40h6M58 40h6M16 20l4 4M52 56l4 4M16 60l4-4M52 24l4-4"/></g>`:`<path d="M42 14a26 26 0 1 0 14 44A22 22 0 0 1 42 14z" fill="#7a5cd6"/>`)+T(92,50,l,28,l==='AM'?'#e0a800':'#7a5cd6',800))}
+function il(icon,txt){return SVG(`<g transform="translate(2 8) scale(1)">${I[icon]||''}</g>`+T(92,48,txt,txt.length>5?14:20,CO,800))}
+
+/* ---------- custom scenes for chosen words (120×80) ---------- */
+const SK='#f2c9a0',SKD='#c9946a';
+const cookie=(x,y)=>`<circle cx="${x}" cy="${y}" r="6" fill="#d9a35f" stroke="#b07a35" stroke-width="1.5"/><circle cx="${x-2}" cy="${y-2}" r="1.2" fill="#6b4a2b"/><circle cx="${x+2}" cy="${y+1}" r="1.2" fill="#6b4a2b"/>`;
+const plate=(cx,n,hi)=>{let s=`<ellipse cx="${cx}" cy="56" rx="26" ry="9" fill="#fff" stroke="${hi?CO:'#c9d8e0'}" stroke-width="${hi?4:2}"/>`;const pos=[[-12,48],[0,48],[12,48],[-6,38],[6,38]];for(let i=0;i<n;i++)s+=cookie(cx+pos[i][0],pos[i][1]);return s};
+const basket=(cx,n,hi)=>{let s='';const pos=[[-7,46],[7,46],[0,36],[-7,26],[7,26]];for(let i=0;i<n;i++)s+=appleS(cx+pos[i][0],pos[i][1],5.5);s+=`<path d="M${cx-15} 50h30l-4 20h-22z" fill="#c99862" stroke="${hi?CO:'#9a6c3c'}" stroke-width="${hi?4:1.5}"/>`;return s};
+const rulerTicks=(x0,y,cm,px,lab=1)=>{let s=`<rect x="${x0-6}" y="${y}" width="${cm*px+12}" height="24" rx="3" fill="${YE}" stroke="#c99a00" stroke-width="1.5"/>`;for(let i=0;i<=cm;i++){const x=x0+i*px;s+=`<line x1="${x}" y1="${y}" x2="${x}" y2="${y+12}" stroke="${IN}" stroke-width="2"/>`+(lab?T(x,y+22,i,8,IN,700):'');if(i<cm)for(let j=1;j<10;j++)if(px>=30||j===5)s+=`<line x1="${x+j*px/10}" y1="${y}" x2="${x+j*px/10}" y2="${y+(j===5?8:5)}" stroke="${IN}" stroke-width="1"/>`}return s};
+const pencilH=(x1,x2,y)=>`<rect x="${x1+5}" y="${y}" width="${x2-x1-15}" height="10" fill="${YE}" stroke="#c99a00"/><rect x="${x1}" y="${y}" width="6" height="10" rx="2" fill="#ff7a9a"/><path d="M${x2-10} ${y}l10 5-10 5z" fill="${SK}"/><path d="M${x2-3} ${y+3.5}l3 1.5-3 1.5z" fill="${IN}"/>`;
+const hand=x=>`<g><rect x="${x-13}" y="16" width="26" height="20" rx="9" fill="${SK}" stroke="${SKD}" stroke-width="1.5"/>${[0,1,2,3].map(i=>`<rect x="${x-12+i*6.5}" y="30" width="5.5" height="16" rx="2.7" fill="${SK}" stroke="${SKD}" stroke-width="1.2"/>`).join('')}<path d="M${x-12} 10l3 4M${x} 6v6M${x+12} 10l-3 4" stroke="${CO}" stroke-width="2.5" stroke-linecap="round"/></g>`;
+const P2={
+'w-bottom':`<rect x="28" y="6" width="64" height="68" rx="3" fill="none" stroke="#b07a45" stroke-width="4"/><rect x="30" y="52" width="60" height="20" fill="${YE}" opacity=".8"/><path d="M28 29h64M28 51h64" stroke="#b07a45" stroke-width="4"/><rect x="38" y="13" width="7" height="15" fill="${BL}"/><rect x="46" y="15" width="7" height="13" fill="#7a5cd6"/><circle cx="60" cy="63" r="8" fill="${CO}"/><path d="M106 22v34" stroke="${CO}" stroke-width="4"/><path d="M99 50l7 9 7-9" fill="none" stroke="${CO}" stroke-width="4"/>`,
+'w-graph':(()=>{let s=`<line x1="10" y1="58" x2="110" y2="58" stroke="${IN}" stroke-width="3"/>`;[[30,3],[60,5],[90,2]].forEach(([x,n])=>{for(let j=0;j<n;j++)s+=`<circle cx="${x}" cy="${51-j*10}" r="4.5" fill="${BL}"/>`});
+ return s+appleS(30,70,6)+`<circle cx="60" cy="70" r="6" fill="#ff9a1f"/><path d="M60 64q3-4 6-3" stroke="#2ea44f" stroke-width="2.5" fill="none"/><g fill="#7a4fc4"><circle cx="87" cy="68" r="3.2"/><circle cx="93" cy="68" r="3.2"/><circle cx="90" cy="73" r="3.2"/></g>`})(),
+'w-chart':(()=>{let s='';[0,1,2].forEach(k=>{s+=`<rect x="${8+k*36}" y="12" width="36" height="28" fill="#eaf8fd" stroke="${BL}" stroke-width="2"/><rect x="${8+k*36}" y="40" width="36" height="30" fill="#fff" stroke="${BL}" stroke-width="2"/>`});
+ return s+appleS(26,27,7)+`<circle cx="62" cy="27" r="7" fill="#ff9a1f"/><path d="M62 20q3-4 6-3" stroke="#2ea44f" stroke-width="2.5" fill="none"/><g fill="#7a4fc4"><circle cx="95" cy="24" r="3.5"/><circle cx="101" cy="24" r="3.5"/><circle cx="98" cy="30" r="3.5"/></g>`+T(26,63,'3',22,IN,800)+T(62,63,'5',22,IN,800)+T(98,63,'2',22,IN,800)})(),
+'w-item':`<rect x="10" y="20" width="32" height="38" rx="8" fill="none" stroke="${CO}" stroke-width="4"/>`+appleS(26,40,10)+`<circle cx="62" cy="40" r="11" fill="${BL}"/><path d="M51 40h22M62 29q-6 11 0 22" stroke="#fff" stroke-width="2" fill="none"/>`+`<g transform="translate(80 30)"><rect x="0" y="4" width="28" height="14" rx="2" fill="${YE}" stroke="#c99a00"/><path d="M28 4l8 7-8 7z" fill="${SK}"/></g>`,
+'w-row':(()=>{let s=`<rect x="6" y="32" width="96" height="18" rx="4" fill="${YE}"/>`;for(let r=0;r<3;r++)for(let c=0;c<4;c++)s+=`<rect x="${10+c*23}" y="${12+r*20}" width="19" height="14" rx="3" fill="#fff" stroke="${BL}" stroke-width="2"/>`+(r===1?`<circle cx="${19.5+c*23}" cy="${19+r*20}" r="4" fill="${CO}"/>`:'');return s+`<path d="M104 41h10" stroke="${CO}" stroke-width="3"/><path d="M108 36l6 5-6 5" fill="none" stroke="${CO}" stroke-width="3"/>`})(),
+'w-more':plate(32,5,1)+plate(88,2,0),
+'w-less':plate(32,5,0)+plate(88,2,1),
+'w-most':basket(22,2,0)+basket(60,5,1)+basket(98,1,0),
+'w-fewest':basket(22,2,0)+basket(60,5,0)+basket(98,1,1),
+'w-align':rulerTicks(16,48,8,11)+pencilH(16,82,26)+`<path d="M16 10v62" stroke="${CO}" stroke-width="2.5" stroke-dasharray="4 3"/><circle cx="16" cy="48" r="4" fill="${CO}"/>`+T(40,16,'0 = start',13,CO,800),
+'w-unit':pencilH(14,102,12)+[0,1,2,3,4,5,6,7].map(i=>`<rect x="${14+i*11}" y="32" width="10" height="12" rx="2" fill="${i?'#9fd8ef':CO}"/>`).join('')+`<path d="M19 47v8" stroke="${CO}" stroke-width="2.5"/>`+T(26,70,'1 cm',15,CO,800)+T(84,70,'8 units',13,IN,800),
+'w-cm':rulerTicks(10,40,3,33)+`<path d="M10 32v-10h33v10" fill="none" stroke="${CO}" stroke-width="3"/>`+T(27,16,'1 cm',15,CO,800),
+'w-mm':rulerTicks(10,38,1,100,0)+`<rect x="50" y="38" width="10" height="12" fill="${CO}" opacity=".85"/><path d="M55 30v6" stroke="${CO}" stroke-width="3"/>`+T(55,24,'1 mm',15,CO,800)+T(10,76,'0',12,IN,800)+T(108,76,'1 cm',11,IN,800),
+'w-measure':rulerTicks(14,48,8,11)+pencilH(14,91,28)+`<path d="M91 40v8" stroke="${CO}" stroke-width="2.5" stroke-dasharray="3 2"/>`+T(98,20,'7 cm',15,CO,800),
+'w-hold':`<rect x="8" y="44" width="104" height="24" rx="3" fill="${YE}" stroke="#c99a00" stroke-width="1.5"/>`+[...Array(11)].map((_,i)=>`<line x1="${12+i*9.6}" y1="44" x2="${12+i*9.6}" y2="${i%5?50:54}" stroke="${IN}" stroke-width="1.5"/>`).join('')+hand(28)+hand(92)
+};
+
+function pic(p,w){if(!p)return tile(w);if(P2[p])return SVG(P2[p]);const [k,...a]=p.split('|');
+ switch(k){case 'clock':return clock(+a[0],+a[1],a[2],a[3]);case 'ruler':return a.length?ruler(isNaN(+a[0])?a[0]:+a[0]):ico(I.ruler);case 'cup':return a.length?cup(+a[0],a[1]):ico(I.cup);
+ case 'blocks':return blocks(+a[0],+a[1],+a[2],a[3]);case 'vert':return vert(a[0],a[1],a[2],a[3]);case 'hl':return hl(a[0].split(' '),+a[1]);case 'big':return big(a[0]);
+ case 'bars':return bars(a[0].split(',').map(Number),+a[1],a[2]===undefined?undefined:+a[2]);case 'chart':return chart(a[0]);case 'nline':return nline(a[0]);case 'pv':return pv(a[0],+a[1]);
+ case 'len':return len(+a[0]);case 'sw':return sw(a[0]);case 'tiles':return tiles(a[0]);case 'apples':return apples(+a[0],+a[1],a[2]);case 'dots':return dots(+a[0],+a[1],a[2]);
+ case 'seg':return seg(a[0]);case 'tree':return tree(a[0],a[1],a[2]);case 'ten':return tenframe(+a[0]);case 'swap':return swap();case 'cmp':return cmp();case 'ampm':return ampm(a[0]);case 'il':return il(a[0],a[1]);
+ default:return I[k]?ico(I[k]):tile(w)}}
+
+/* ---------- Part 1: the book's topics ---------- */
+const CH=[
+{n:1,en:'Graphs and Charts',ar:'التمثيلات البيانية والجداول',intro:'نتعلّم كيف نعدّ الأشياء وننظّمها: نضع علامة على كل شيء نعدّه، ثم نرسم دوائر من الأسفل لعمل تمثيل بياني، ثم نكتب الأعداد في جدول، ونقارن بين تمثيلين.',ideas:[
+ ['w-graph','Graph — التمثيل البياني','نرسم دائرة لكل شيء بدءًا من الأسفل. نعرف بنظرة واحدة أيّ شيء أكثر وأيّه أقل.','A graph shows at a glance which item has more or less.'],
+ ['w-chart','Chart — الجدول','نكتب عدد كل شيء في خانة. نعرف العدد بالضبط.','A chart shows exactly how many of each item there are.'],
+ ['markitem','Mark each item — ضع علامة','قبل العدّ نشطب كل شيء عددناه حتى لا نعدّه مرتين، ونتأكد أن المجموع صحيح.','Mark each item as you count it, then check the total.'],
+ ['bars|5,3|0','Compare graphs — المقارنة بين تمثيلين','نقارن تمثيلين لنعرف الفرق بينهما، مثل: عدد الأولاد في فصل 1 أكثر بـ 2.','Compare two graphs to find the difference.']]},
+{n:2,en:'Vertical Addition',ar:'الجمع الرأسي',intro:'نكتب الأعداد فوق بعضها بحيث تكون الآحاد تحت الآحاد والعشرات تحت العشرات، ونجمع منزلة بمنزلة بدءًا من الآحاد.',ideas:[
+ ['vert|42|15|+','Vertical method — الطريقة الرأسية','نبدأ بالآحاد: 2+5=7، ثم العشرات: 4+1=5.','Line up the places, then add the ones first, then the tens.'],
+ ['vert|34|5|+','2-digit + 1-digit — عدد من رقمين + عدد من رقم','نكتب العدد ذا الرقم الواحد تحت منزلة الآحاد، وننزّل رقم العشرات كما هو.','Write the 1-digit number under the ones place.'],
+ ['vert|26|17|+|c','Carry over — الحمل (الشايل)','لو مجموع الآحاد 10 أو أكثر نحمل 1 إلى العشرات ونكتبه صغيرًا فوقها.','If the ones add up to 10 or more, carry 1 to the tens.'],
+ ['vert|16|24|+|c','Sum is 10 — المجموع 10','لو مجموع الآحاد 10 بالضبط نكتب 0 في الآحاد ونحمل 1.','If the ones make exactly 10, write 0 and carry 1.'],
+ ['hl|13 + 18 = 18 + 13|-1','Swap the addends — بدّل الأعداد','لو بدّلنا مكان العددين في الجمع يبقى الناتج نفسه، ونستخدم ذلك للتحقق.','Swapping the numbers gives the same answer.']]},
+{n:3,en:'Vertical Subtraction',ar:'الطرح الرأسي',intro:'مثل الجمع الرأسي: نرتّب المنازل ونطرح بدءًا من الآحاد ثم العشرات. وإذا لم نستطع الطرح في الآحاد نأخذ 1 من العشرات.',ideas:[
+ ['vert|48|13|-','Start from the ones — ابدأ بالآحاد','8−3=5 في الآحاد، ثم 4−1=3 في العشرات.','Subtract the ones first, then the tens.'],
+ ['vert|38|36|-','Zero in the answer — الصفر في الناتج','لو ناتج الآحاد صفر نكتب 0. ولو ناتج العشرات صفر لا نكتب شيئًا.','Write 0 in the ones; write nothing if the tens are 0.'],
+ ['vert|32|15|-|b','Take 1 from the tens — نستلف 1 من العشرات','لا نستطيع 2−5، فنأخذ 1 من العشرات (يساوي 10)، فتصبح 12−5=7.','Take 1 ten (that is 10) when you cannot subtract the ones.'],
+ ['hl|54 − 26 = 28|-1','Check with addition — تحقّق بالجمع','الناتج + المطروح = المطروح منه: 28+26=54.','Difference + subtrahend = minuend.']]},
+{n:4,en:'Time and Duration',ar:'الوقت والمدة',intro:'نعرف الفرق بين الوقت (الساعة كم؟) والمدة (كم دقيقة مرّت؟)، ونتعلّم صباحًا ومساءً.',ideas:[
+ ['clock|8|45|arc','Duration — المدة','المدة هي الوقت بين وقتين، مثل: من 8:00 إلى 8:45 مدّتها 45 دقيقة.','Duration is the time between two times.'],
+ ['clock|10|10|m','1 minute, 1 hour — دقيقة وساعة','العقرب الطويل يتحرك علامة صغيرة في دقيقة، ودورة كاملة = ساعة = 60 دقيقة.','1 hour = 60 minutes.'],
+ ['day','AM and PM — صباحًا ومساءً','قبل الساعة 12 الظهر نقول AM، وبعدها PM. اليوم = 24 ساعة.','1 day = 24 hours: 12 AM hours and 12 PM hours.']]},
+{n:5,en:'Units of Length',ar:'وحدات الطول',intro:'نقيس الطول بالسنتيمتر والملليمتر باستخدام المسطرة، ونرسم خطًّا مستقيمًا، ونجمع ونطرح الأطوال.',ideas:[
+ ['ruler|3','Centimeter (cm) — السنتيمتر','نعدّ كم مرة يتكرر 1 سم. هذا الشريط طوله 3 cm.','Length is how many 1 cm fit.'],
+ ['ruler|mm','Millimeter (mm) — الملليمتر','نقسم 1 سم إلى 10 أجزاء متساوية، كل جزء = 1 mm. إذن 1 cm = 10 mm.','1 cm = 10 mm.'],
+ ['big|3 cm 2 mm = 32 mm','Change the unit — غيّر الوحدة','3 cm = 30 mm، ونزيد 2 mm، فيصبح الطول 32 mm.','Use 1 cm = 10 mm to change units.'],
+ ['seg|start','Draw a straight line — ارسم خطًّا مستقيمًا','نرسم نقطة البداية عند 0 في المسطرة، ثم نقطة النهاية، ونصل بينهما ونحن نمسك المسطرة جيدًا.','Start at 0, mark the end, hold the ruler firmly and connect.'],
+ ['big|4 cm + 3 cm 8 mm','Calculating lengths — حساب الأطوال','نجمع السنتيمترات مع السنتيمترات والملليمترات مع الملليمترات: الناتج 7 cm 8 mm.','Add cm with cm and mm with mm.']]},
+{n:6,en:'Numbers Bigger than 100',ar:'الأعداد الأكبر من 100',intro:'نقرأ ونكتب الأعداد حتى 1000، ونعرف منزلة المئات، ونستخدم خط الأعداد، ونقارن الأعداد بالرموز > و < و =.',ideas:[
+ ['blocks|2|3|4','Hundreds, tens, ones — مئات وعشرات وآحاد','234 = 2 مئات و3 عشرات و4 آحاد، ونقرؤها Two Hundred Thirty-four.','234 is 2 hundreds, 3 tens and 4 ones.'],
+ ['pv|204|1','Zero holds the place — الصفر يحفظ المكان','204 ليس فيه عشرات، فنكتب 0 في منزلة العشرات.','No tens? Write 0 in the tens place.'],
+ ['big|10 tens = 100','10 tens make 100 — 10 عشرات = مائة','كل 10 عشرات تصبح مائة واحدة. 13 عشرة = 130، و240 = 24 عشرة.','13 tens = 130, and 240 = 24 tens.'],
+ ['big|493 = 400+90+3','Expanded form — الصورة الموسعة','نكتب العدد كمجموع لقيم أرقامه.','Write the number as a sum of its places.'],
+ ['nline','Number line — خط الأعداد','أولًا نعرف قيمة القسم الصغير: هنا كل قسم = 10، والسهم عند 70.','First find what one small scale stands for.'],
+ ['blocks|10|0|0','One thousand — ألف','عشر مئات = 1,000.','Ten 100s make 1,000.'],
+ ['big|359 > 298','Compare — المقارنة','نبدأ بالمنزلة الأكبر (المئات). > تعني أكبر من، و < تعني أصغر من.','Compare the biggest place first.'],
+ ['big|120 > 50 + 60','Inequality — المتباينة','نقارن عددًا بتعبير: 120 أكبر من 110.','Compare a number with an expression using >, < or =.']]},
+{n:7,en:'Units of Capacity',ar:'وحدات السعة',intro:'السعة هي كمية السائل التي يسعها الوعاء. نقيسها بالديسيلتر واللتر والملليلتر.',ideas:[
+ ['cup|.5|dL','Deciliter (dL) — الديسيلتر','نعدّ كم كوب 1 dL يملأ الزجاجة. 5 أكواب = 5 dL.','Count how many 1 dL cups fit.'],
+ ['cup|1|1 L','Liter (L) — اللتر','للكميات الكبيرة. 1 L = 10 dL.','1 L = 10 dL.'],
+ ['cup|.3|mL','Milliliter (mL) — الملليلتر','للكميات الصغيرة. 1 dL = 100 mL، و1 L = 1,000 mL.','1 dL = 100 mL and 1 L = 1,000 mL.'],
+ ['big|1 L 5 dL + 3 L','Same units together — نفس الوحدة معًا','نجمع اللترات مع اللترات والديسيلترات مع الديسيلترات: 4 L 5 dL.','Calculate with the same units.']]},
+{n:8,en:'Vertical Addition and Subtraction',ar:'الجمع والطرح الرأسي (أعداد أكبر)',intro:'نستخدم الطريقة الرأسية مع أعداد ناتجها أكبر من 100، فنحمل إلى منزلة المئات أو نأخذ منها.',ideas:[
+ ['vert|74|63|+|c','Carry to the hundreds — احمل إلى المئات','7+6=13 في العشرات، نكتب 3 ونحمل 1 إلى المئات: 137.','When the tens add to 10 or more, carry 1 to the hundreds.'],
+ ['vert|74|68|+|c','Carry twice — حمل مرتين','نحمل من الآحاد إلى العشرات، ثم من العشرات إلى المئات: 142.','Carry in both the ones and the tens.'],
+ ['vert|137|54|-|b','Take from the hundreds — خذ من المئات','لا نستطيع 3−5 في العشرات، فنأخذ 1 من المئات (يساوي 10 عشرات).','Take 1 hundred to make 10 tens.'],
+ ['vert|107|59|-|b','Zero in the tens — صفر في العشرات','نأخذ من المئات إلى العشرات أولًا، ثم من العشرات إلى الآحاد: 48.','Take from the hundreds, then from the tens.'],
+ ['vert|658|24|+','Bigger numbers — أعداد أكبر','نرتّب المنازل ونبدأ دائمًا من الآحاد.','Line up the places and start from the ones.']]},
+{n:9,en:'Mental Math Strategies',ar:'استراتيجيات الحساب الذهني',intro:'طرق ذكية للحساب في الذهن: نغيّر ترتيب الأعداد، ونستخدم الأقواس، ونجزّئ الأعداد لنكوّن 10.',ideas:[
+ ['hl|12 + 7 + 3 = 7 + 3 + 12|-1','Change the order — غيّر الترتيب','في الجمع يبقى الناتج نفسه مهما غيّرنا ترتيب الأعداد.','The answer stays the same in any order.'],
+ ['hl|12 + ( 7 + 3 )|2','Parentheses — الأقواس','نحسب ما داخل القوسين أولًا: 7+3=10، ثم 12+10=22.','Calculate inside the parentheses first.'],
+ ['big|37 + 3 + 6 = 46','Split the number — جزّئ العدد','37+9: نجزّئ 9 إلى 3 و6، فتصبح 37+3=40، ثم 40+6=46.','Split a number to make a multiple of ten.'],
+ ['big|73 − 3 − 5 = 65','Split in subtraction — التجزئة في الطرح','73−8: نطرح 3 أولًا فنصل إلى 70، ثم نطرح 5.','Split to reach a ten first.']]}];
+
+/* ---------- Part 2: every word — [english, arabic, picture, theme, chapters] ---------- */
+const W=[
+['graph','تمثيل بياني (بالدوائر)','w-graph','graph','1'],['chart','جدول','w-chart','graph','1'],['survey','استطلاع (جمع معلومات)','clipboard','graph','1'],
+['mark each item','ضع علامة على كل شيء','markitem','graph','1'],['item','شيء / عنصر','w-item','graph','1'],['circle ○','دائرة','big|○','graph','1'],
+['bottom','الأسفل','w-bottom','graph','1'],['row','صف','w-row','graph','1'],['result','النتيجة','board','graph','1'],['favorite','المفضّل','heart','graph','1'],
+['more','أكثر','w-more','graph','1'],['less','أقل','w-less','graph','1'],['most','الأكثر','w-most','graph','1'],['fewest','الأقل عددًا','w-fewest','graph','1'],
+['compare','يقارن','cmp','graph','1,6'],['total','المجموع الكلي','chart|t','graph','1'],['advantage','ميزة / فائدة','thumbs','graph','1'],
+['number','عدد','tiles|234','num','1,6'],['digit','رقم (من 0 إلى 9)','tiles|0123456789','num','2,6'],['1-digit number','عدد من رقم واحد','tiles|7','num','2'],['2-digit number','عدد من رقمين','tiles|42','num','2'],
+['place value','القيمة المكانية','pv|234|-1','num','2,6'],['ones place','منزلة الآحاد','pv|234|2','num','2'],['tens place','منزلة العشرات','pv|234|1','num','2'],['hundreds place','منزلة المئات','pv|234|0','num','6'],
+['ones','آحاد','blocks|0|0|4|4 ones','num','2,6'],['ten','عشرة','blocks|0|1|0|1 ten = 10','num','6'],['hundred','مائة','blocks|1|0|0|100','num','6'],['thousand','ألف','blocks|10|0|0|1,000','num','6'],
+['combine','يضمّ معًا / يجمع','blocks|2|3|4|= 234','num','6'],['made up of','يتكوّن من','blocks|1|3|2|132','num','6'],['expanded form','الصورة الموسعة','big|234 = 200+30+4','num','6'],
+['group of ten','مجموعة من عشرة','ten|10','num','6'],['multiples of ten','مضاعفات العشرة','big|10, 20, 30','num','6'],['number line','خط الأعداد','nline','num','6'],
+['tick mark','علامة التدريج','nline|tick','num','6'],['scale','قسم التدريج (قيمته)','nline|scale','num','6'],['interval','المسافة بين علامتين','nline|interval','num','6'],
+['greater than','أكبر من','big|>','num','6'],['less than','أصغر من','big|<','num','6'],['equal to','يساوي','hl|5 = 2 + 3|1','num','6'],['symbol','رمز','big|> < =','num','6'],
+['largest place value','أكبر منزلة','pv|359|0','num','6'],['inequality','متباينة','big|120 > 110','num','6'],['expression','تعبير رياضي','hl|50 + 70|-1','num','6,9'],
+['addition','الجمع','apples|3|2|+','calc','2,8'],['add','يجمع / يضيف','dots|4|2|+','calc','2'],['plus','زائد (علامة الجمع)','big|+','calc','2'],['sum','ناتج الجمع','hl|42 + 15 = 57|4','calc','2,8'],
+['addend','العدد المضاف','hl|37 + 9|2','calc','2,9'],['summand','المضاف إليه','hl|37 + 9|0','calc','9'],['vertical method','الطريقة الرأسية','vert|42|15|+','calc','2,3,8'],
+['vertical calculation','الحساب الرأسي','vert|48|13|-','calc','2,3,8'],['calculate','يحسب','calculator','calc','2'],['carry over','يحمل 1 للمنزلة التالية','vert|26|17|+|c','calc','2,8'],
+['bring down','يُنزل الرقم كما هو','vert|34|5|+|d','calc','2,3'],['line up','يرتّب فوق بعض','pv|42|-1','calc','2'],['align','يحاذي (يضع على استقامة واحدة)','w-align','calc','5,8'],
+['swap','يبدّل الأماكن','swap','calc','2'],['property','خاصية','hl|a + b = b + a|-1','calc','2'],['mathematical sentence','جملة رياضية','big|42 + 15 = 57','calc','2,3,9'],
+['subtraction','الطرح','apples|5|2|-','calc','3,8'],['subtract','يطرح','dots|6|2|-','calc','3'],['minus','ناقص (علامة الطرح)','big|−','calc','3'],['difference','الفرق (ناتج الطرح)','hl|54 − 26 = 28|4','calc','1,3'],
+['minuend','المطروح منه','hl|54 − 26 = 28|0','calc','3,9'],['subtrahend','المطروح','hl|54 − 26 = 28|2','calc','3,9'],['take 1 from','يأخذ 1 من المنزلة الأعلى','vert|32|15|-|b','calc','3,8'],
+['borrow','يستلف','vert|50|8|-|b','calc','3'],['remaining','الباقي','dots|5|2|r','calc','3,6'],['next higher place','المنزلة الأعلى التالية','vert|74|63|+|c','calc','8'],
+['exceed','يزيد على','big|13 > 10','calc','8'],['equal','يساوي (علامة =)','big|=','calc','2'],
+['mental math','الحساب الذهني','headplus','mm','9'],['strategy','استراتيجية / طريقة ذكية','route','mm','9'],['order','الترتيب','hl|5 + 24 = 24 + 5|-1','mm','9'],
+['parentheses ( )','الأقواس','big|( )','mm','9'],['calculate first','احسب أولًا','hl|12 + (7+3)|2','mm','9'],['split','يجزّئ / يفكّك','tree|9|3|6','mm','9'],
+['make 10','كوّن 10','ten|7','mm','9'],['multiple of ten','مضاعف للعشرة','blocks|0|4|0|40','mm','9'],['easy','سهل','smile','mm','9'],
+['time','الوقت','clock|8|0||8:00','time','4'],['duration','المدة','clock|8|45|arc|45 min','time','4'],['clock','ساعة (منبّه / حائط)','alarm','time','4'],['long hand','العقرب الطويل (الدقائق)','clock|10|10|m','time','4'],
+['short hand','العقرب القصير (الساعات)','clock|10|10|h','time','4'],['minute','دقيقة','clock|12|1|arc|1 min','time','4'],['hour','ساعة (60 دقيقة)','clock|12|0|full|60 min','time','4'],['day','يوم (24 ساعة)','day','time','4'],
+['AM','صباحًا (قبل 12 الظهر)','ampm|AM','time','4'],['PM','مساءً (بعد 12 الظهر)','ampm|PM','time','4'],['noon','الظهر (12:00)','clock|12|0||12:00','time','4'],["o'clock",'تمامًا','clock|9|0||9:00','time','4'],
+['morning','الصباح','sunrise','time','4'],['afternoon','بعد الظهر','sun','time','4'],['evening','المساء','moon','time','4'],['later','بعد / لاحقًا','clock|8|30||+30','time','4'],['before','قبل','clock|7|45||−15','time','4'],
+['waking up','الاستيقاظ','waking','time','4'],['leaving home','الخروج من البيت','houseout','time','4'],['arriving','الوصول','flag','time','4'],['getting on the bus','ركوب الأتوبيس','il|bus|on','time','4'],
+['homework','الواجب المنزلي','il|notebook|home','time','4'],['lunch','الغداء','lunch','time','4'],['dinner','العشاء','dinner','time','4'],['bed','السرير','bed','time','4'],
+['length','الطول','ruler|5','meas','5'],['unit','وحدة (قياس)','w-unit','meas','5,7'],['centimeter (cm)','سنتيمتر','w-cm','meas','5'],['millimeter (mm)','ملليمتر','w-mm','meas','5'],
+['ruler','مسطرة','ruler','meas','5'],['measure','يقيس','w-measure','meas','5'],['line','خط مستقيم (بين نقطتين)','seg|line','meas','5'],['straight line','خط مستقيم','seg|straight','meas','5'],['point','نقطة','seg|point','meas','5'],
+['starting point','نقطة البداية','seg|start','meas','5'],['ending point','نقطة النهاية','seg|end','meas','5'],['longer','أطول','len|0','meas','5'],['shorter','أقصر','len|1','meas','5'],['longest','الأطول','len|2','meas','5'],
+['tape','شريط','tape','meas','5'],['thickness','السُّمك','thick','meas','5'],['edge','حافة','ruler|edge','meas','5'],['end','طرف / نهاية','ruler|8','meas','5'],['hold firmly','أمسك جيدًا','w-hold','meas','5'],
+['capacity','السعة','cup|1|full','meas','7'],['liquid','سائل','jug','meas','7'],['water','ماء','drop','meas','7'],['deciliter (dL)','ديسيلتر','cup|.5|dL','meas','7'],
+['liter (L)','لتر','cup|1|1 L','meas','7'],['milliliter (mL)','ملليلتر','cup|.2|mL','meas','7'],['measuring cup','كوب القياس','cup','meas','7'],['container','وعاء','jar','meas','7'],
+['bottle','زجاجة','bottle','meas','7'],['holds','يسع','il|bottle|= 5 dL','meas','7'],['volume','الحجم (كمية السائل)','cup|.6|?','meas','7'],['abbreviated','مختصر','big|L = liter','meas','7'],
+['write','اكتب','writing','inst',''],['read','اقرأ','il|book|read','inst',''],['draw','ارسم','drawing','inst',''],['color','لوّن','brush','inst','1'],['count','عُدّ','big|1, 2, 3','inst','1'],
+['match','صِل','match','inst',''],['find','أوجد','magnifier','inst',''],['solve','حُلّ','puzzle','inst',''],['look','انظر','eye','inst',''],['think','فكّر','think','inst',''],
+['answer','الإجابة','big|= 9','inst',''],['check','تحقّق','check','inst',''],['missing','الناقص','big|5 + ☐ = 8','inst',''],['box','المربع','big|☐','inst',''],
+['question','سؤال','qmark','inst',''],['problem','مسألة','qpaper','inst',''],['example','مثال','exnote','inst',''],['exercise','تمرين','il|pencil|Ex.','inst',''],['try','حاول','target','inst',''],
+['how to solve','طريقة الحل','steps','inst',''],['warm up','تمهيد (تسخين)','flame','inst',''],['point!','انتبه: نقطة مهمة','big|!','inst',''],['express','عبّر','bubble','inst',''],
+['show','وضّح / اعرض','il|board|show','inst',''],['following','التالي / الآتي','big|↓','inst',''],['respectively','على الترتيب','big|A B C','inst',''],['continue','أكمل','big|→','inst',''],
+['repeat','كرّر','big|↻','inst',''],['same','نفس / مثل','big|7 = 7','inst',''],['different','مختلف','big|7 ≠ 4','inst',''],
+['student','تلميذ','student','people',''],['boy','ولد','boy','people','1'],['girl','بنت','girl','people','1'],['class','فصل','classroom','people','1'],['group','مجموعة','group','people','1'],
+['children','أطفال','kids','people','9'],['adults','الكبار','adult','people','9'],['people','ناس / أشخاص','family','people',''],['mother','أم','mother','people',''],['sister','أخت','twogirls','people',''],
+['brother','أخ','twoboys','people',''],['friend','صديق','friend','people',''],['school','مدرسة','school','people','6'],['home','البيت','house','people','4'],['park','حديقة','park','people','4'],
+['zoo','حديقة الحيوان','zoo','people',''],['museum','متحف','museum','people',''],['library','مكتبة','library','people',''],['store','محل','store','people',''],['pyramid','هرم','pyramid','people',''],
+['excursion','رحلة','excursion','people',''],['staircase','سلّم','stairs','people',''],['book','كتاب','book','people',''],['page','صفحة','page','people',''],['notebook','كراسة','notebook','people','5'],
+['pencil','قلم رصاص','pencil','people','5'],['eraser','ممحاة (أستيكة)','eraser','people','5'],['sheet','ورقة','sheet','people',''],['sticker','ملصق (ستيكر)','sticker','people',''],
+['candy','حلوى','candy','people',''],['snack','وجبة خفيفة','chips','people','6'],['juice','عصير','juice','people','6,7'],['bread (loaves)','خبز (أرغفة)','bread','people',''],
+['money','نقود / فلوس','coins','people','6'],['EGP','جنيه مصري','money','people','6'],['cost','الثمن / التكلفة','tag','people','6'],['buy','يشتري','bag','people','6'],
+['flower','زهرة','flower','people',''],['seed','بذرة','seed','people',''],['seashell','صدفة','shell','people',''],['vase','مزهرية (فازة)','vase','people','7'],['aquarium','حوض سمك','aquarium','people','7'],
+['ribbon','شريط زينة','ribbon','people','5'],['rope','حبل','rope','people','5'],
+['banana','موز','banana','food','1'],['strawberry','فراولة','strawberry','food','1'],['orange','برتقال','orange','food','1'],['grape','عنب','grape','food','1'],['apple','تفاح','apple','food','1'],
+['melon','شمام','melon','food','1'],['tomato','طماطم','tomato','food','1'],['corn','ذرة','corn','food','1'],['eggplant','باذنجان','eggplant','food','1'],['green pepper','فلفل أخضر','pepper','food','1'],
+['potato','بطاطس','potato','food','1'],['onion','بصل','onion','food','1'],['fruit','فاكهة','basket','food','1'],['vegetable','خضار','veg','food','1'],
+['animal','حيوان','paw','animal','1'],['camel','جمل','camel','animal','1'],['crocodile','تمساح','crocodile','animal','1'],['lion','أسد','lion','animal','1'],['goat','ماعز','goat','animal','1'],
+['giraffe','زرافة','giraffe','animal','1'],['dog','كلب','dog','animal','1'],['cat','قطة','cat','animal','1'],['chicken','دجاجة (فرخة)','chicken','animal','1'],['turtle','سلحفاة','turtle','animal','1'],
+['rabbit','أرنب','rabbit','animal','1'],['fish','سمكة','fish','animal','1'],['bird','طائر (عصفور)','bird','animal','1'],['parakeet','ببغاء صغير (بادجي)','parakeet','animal','1'],['lizard','سحلية','lizard','animal','1'],
+['pet','حيوان أليف','pethouse','animal','1'],
+['vehicle','وسيلة مواصلات','vehicles','vehicle','1'],['car','سيارة (عربية)','car','vehicle','1'],['motorcycle','دراجة نارية (موتوسيكل)','motorcycle','vehicle','1'],['train','قطار','train','vehicle','1'],
+['airplane','طائرة','airplane','vehicle','1'],['boat','قارب (مركب)','boat','vehicle','1'],['bus','أتوبيس','bus','vehicle','4'],
+['red','أحمر','sw|#e8343a','color','1'],['blue','أزرق','sw|#2f6fe0','color','1'],['green','أخضر','sw|#2ea44f','color','1'],['yellow','أصفر','sw|#ffd23f','color','1'],
+['purple','بنفسجي','sw|#7a4fc4','color','1'],['white','أبيض','sw|#ffffff','color','1'],['orange (color)','برتقالي','sw|#ff9a1f','color','1']];
+
+const TH={calc:['Adding & Subtracting','الجمع والطرح'],num:['Numbers & Place Value','الأعداد والمنازل'],mm:['Mental Math','الحساب الذهني'],graph:['Graphs & Charts','التمثيلات البيانية'],
+time:['Time','الوقت'],meas:['Length & Capacity','الطول والسعة'],inst:['Words in the Questions','كلمات الأسئلة والتعليمات'],people:['People, School & Things','ناس ومدرسة وأشياء'],
+food:['Fruits & Vegetables','فواكه وخضراوات'],animal:['Animals','حيوانات'],vehicle:['Vehicles','مواصلات'],color:['Colors','ألوان']};
+
+const NW=[[0,'zero','صفر'],[1,'one','واحد'],[2,'two','اثنان'],[3,'three','ثلاثة'],[4,'four','أربعة'],[5,'five','خمسة'],[6,'six','ستة'],[7,'seven','سبعة'],[8,'eight','ثمانية'],[9,'nine','تسعة'],[10,'ten','عشرة'],
+[11,'eleven','أحد عشر'],[12,'twelve','اثنا عشر'],[13,'thirteen','ثلاثة عشر'],[14,'fourteen','أربعة عشر'],[15,'fifteen','خمسة عشر'],[16,'sixteen','ستة عشر'],[17,'seventeen','سبعة عشر'],[18,'eighteen','ثمانية عشر'],[19,'nineteen','تسعة عشر'],
+[20,'twenty','عشرون'],[30,'thirty','ثلاثون'],[40,'forty','أربعون'],[50,'fifty','خمسون'],[60,'sixty','ستون'],[70,'seventy','سبعون'],[80,'eighty','ثمانون'],[90,'ninety','تسعون'],
+[100,'one hundred','مائة'],[200,'two hundred','مائتان'],[300,'three hundred','ثلاثمائة'],[400,'four hundred','أربعمائة'],[500,'five hundred','خمسمائة'],[600,'six hundred','ستمائة'],[700,'seven hundred','سبعمائة'],[800,'eight hundred','ثمانمائة'],[900,'nine hundred','تسعمائة'],
+['1,000','one thousand','ألف'],[234,'two hundred thirty-four','مائتان وأربعة وثلاثون'],[204,'two hundred four','مائتان وأربعة']];
+
+/* ---------- render ---------- */
+const ltr=s=>esc(s).replace(/[0-9A-Za-z][0-9A-Za-z ,.+−=×&;:]*[0-9A-Za-z]|[0-9]/g,m=>`<bdi class="m" dir="ltr">${m}</bdi>`);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const spk=`<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 8a5 5 0 0 1 0 8M18.5 5.5a8.5 8.5 0 0 1 0 13" fill="none" stroke="#17303f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const canSpeak=('AndroidTTS' in window)||('speechSynthesis' in window);
+const card=(w,showCh)=>`<article class="card" data-k="${esc((w[0]+' '+w[1]).toLowerCase())}">${pic(w[2],w[0])}<div class="wrow">${canSpeak?`<button class="say" data-say="${esc(w[0].replace(/\(.*?\)/g,''))}" aria-label="نطق ${esc(w[0])}">${spk}</button>`:''}<div class="w-en">${esc(w[0])}</div></div><div class="w-ar">${esc(w[1])}</div>${showCh&&w[4]?`<div class="tag">الفصل ${w[4].split(',').join('، ')}</div>`:''}</article>`;
+const main=document.getElementById('main'),chips=document.getElementById('chips'),q=document.getElementById('q'),cnt=document.getElementById('count');
+let view='topics',filt='all',sortAZ=false;
+
+function renderTopics(){main.innerHTML=CH.map(c=>{const ws=W.filter(w=>w[4].split(',').includes(String(c.n)));
+ return `<section class="sec" id="ch-${c.n}" style="--c:${C[c.n-1]}"><div class="sh"><div class="num">${c.n}</div><h2>${esc(c.ar)}<span class="en">Chapter ${c.n} · ${esc(c.en)}</span></h2></div>
+ <p class="intro">${ltr(c.intro)}</p><div class="ideas">${c.ideas.map(i=>`<div class="idea">${pic(i[0],i[1])}<h3><span class="et">${esc(i[1].split(' — ')[0])}</span>${esc(i[1].split(' — ')[1]||'')}</h3><p>${ltr(i[2])}</p><span class="en">${esc(i[3])}</span></div>`).join('')}</div>
+ <h3 class="sub">كلمات هذا الفصل (${ws.length})</h3><div class="grid">${ws.map(w=>card(w,false)).join('')}</div></section>`}).join('')}
+
+function renderDict(){let html='';
+ if(sortAZ){const s=[...W].sort((a,b)=>a[0].localeCompare(b[0],'en',{sensitivity:'base'}));const L=[...new Set(s.map(w=>w[0][0].toUpperCase()))];
+  html=L.map(l=>`<section class="sec"><div class="sh"><div class="num">${l}</div><h2 class="en" style="display:block">${l}</h2></div><div class="grid">${s.filter(w=>w[0][0].toUpperCase()===l).map(w=>card(w,true)).join('')}</div></section>`).join('')}
+ else html=Object.keys(TH).map((t,k)=>`<section class="sec" id="th-${t}" style="--c:${C[k%9]}"><div class="sh"><div class="num">${k+1}</div><h2>${TH[t][1]}<span class="en">${TH[t][0]}</span></h2></div><div class="grid">${W.filter(w=>w[3]===t).map(w=>card(w,true)).join('')}</div></section>`).join('');
+ html+=`<section class="sec" id="th-numbers" style="--c:${C[8]}"><div class="sh"><div class="num">#</div><h2>الأعداد بالكلمات<span class="en">Numbers in words</span></h2></div>
+ <p class="intro">في الكتاب نكتب الأعداد الكبيرة بالكلمات هكذا: المئات أولًا ثم العشرات والآحاد بشرطة بينهما، مثل <span class="en">Two Hundred Thirty-four</span>.</p>
+ <table class="nums"><tbody>${NW.map(n=>`<tr class="nrow" data-k="${esc((n[1]+' '+n[2]+' '+n[0]).toLowerCase())}"><td>${n[0]}</td><td class="en">${n[1]}</td><td>${n[2]}</td></tr>`).join('')}</tbody></table></section>`;
+ main.innerHTML=html}
+
+function renderChips(){const opts=view==='topics'?[['all','كل الفصول'],...CH.map(c=>['ch-'+c.n,c.n+'. '+c.en])]:[['all','كل المجموعات'],['az','ترتيب A–Z'],...Object.keys(TH).map(t=>['th-'+t,TH[t][1]]),['th-numbers','الأعداد بالكلمات']];
+ chips.innerHTML=opts.map(o=>`<button data-f="${o[0]}" aria-pressed="${(o[0]==='az'?sortAZ:filt===o[0]&&!(sortAZ&&o[0]==='all'))}">${esc(o[1])}</button>`).join('')}
+
+function apply(){const s=q.value.trim().toLowerCase();let n=0;
+ main.querySelectorAll('.sec').forEach(sec=>{const show=filt==='all'||sec.id===filt||sortAZ;let any=false;
+  sec.querySelectorAll('.card,.nrow').forEach(c=>{const ok=!s||c.dataset.k.includes(s);c.classList.toggle('hide',!ok);if(ok){any=true;if(c.classList.contains('card'))n++}});
+  sec.querySelectorAll('.ideas,.intro').forEach(e=>e.classList.toggle('hide',!!s));
+  sec.classList.toggle('hide',!show||(!!s&&!any))});
+ const vis=[...main.querySelectorAll('.sec:not(.hide)')].length;
+ let e=main.querySelector('.empty');if(!vis){if(!e){e=document.createElement('p');e.className='empty';main.append(e)}e.textContent='لا توجد كلمة بهذا البحث. جرّب كلمة أخرى.'}else if(e)e.remove();
+ cnt.textContent=s?`${n} نتيجة`:(view==='topics'?`${CH.length} فصول · ${W.length} كلمة في القاموس`:`${W.length} كلمة + الأعداد بالكلمات`)}
+
+function render(){view==='topics'?renderTopics():renderDict();renderChips();apply()}
+document.getElementById('tTopics').onclick=e=>{view='topics';filt='all';sortAZ=false;setTabs();render()};
+document.getElementById('tDict').onclick=e=>{view='dict';filt='all';sortAZ=false;setTabs();render()};
+function setTabs(){document.getElementById('tTopics').setAttribute('aria-pressed',view==='topics');document.getElementById('tDict').setAttribute('aria-pressed',view==='dict')}
+chips.onclick=e=>{const b=e.target.closest('button');if(!b)return;const f=b.dataset.f;
+ if(f==='az'){sortAZ=!sortAZ;filt='all';render()}else{if(sortAZ){sortAZ=false;filt=f;render()}else{filt=f;renderChips();apply()}}
+ window.scrollTo({top:document.querySelector('.bar').offsetTop,behavior:'smooth'})};
+q.oninput=apply;
+const qz=document.getElementById('quiz');
+qz.onclick=()=>{const on=!document.body.classList.contains('quiz');document.body.classList.toggle('quiz',on);qz.setAttribute('aria-pressed',on);main.querySelectorAll('.card.show').forEach(c=>c.classList.remove('show'))};
+main.onclick=e=>{const b=e.target.closest('.say');if(b){if(window.AndroidTTS){try{AndroidTTS.speak(b.dataset.say)}catch(err){}return}try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(b.dataset.say);u.lang='en-US';u.rate=.8;speechSynthesis.speak(u)}catch(err){}return}
+ const c=e.target.closest('.card');if(c&&document.body.classList.contains('quiz'))c.classList.toggle('show')};
+render();
+}
+</script>
+<script>if('serviceWorker' in navigator){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}</script>
+</body>
+</html>
